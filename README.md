@@ -139,6 +139,3 @@ The runner checks the bundle's file hashes, shard sizes, cache size and validati
   Workshops 2021 (NASA JPL). The data are used via the Hugging Face mirror above; see the dataset card for its terms.
 - **Software:** [segmentation-models-pytorch](https://github.com/qubvel-org/segmentation_models.pytorch),
   [timm](https://github.com/huggingface/pytorch-image-models), [PyTorch](https://pytorch.org).
-#   N A S A - M a r s - R o v e r - T e r r a i n - S e g m e n t a t i o n - M L - M o d e l  
- #   N A S A - M a r s - R o v e r - T e r r a i n - S e g m e n t a t i o n - M L - M o d e l  
- 
