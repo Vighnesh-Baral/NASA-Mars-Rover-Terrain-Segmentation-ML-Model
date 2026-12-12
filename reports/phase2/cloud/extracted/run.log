@@ -1,0 +1,372 @@
+[06:50:15] == env
+[06:50:24] {
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "ram_gb": 31.35,
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "cudnn": 92700,
+ "cuda_available": true,
+ "kaggle": true,
+ "colab": true,
+ "data_dir": "/tmp/mars_data",
+ "results_dir": "/kaggle/working/phase2_cloud",
+ "smp": "0.6.0",
+ "timm": "1.0.32",
+ "gpu": "Tesla T4",
+ "gpu_count": 2,
+ "compute_capability": "7.5",
+ "vram_gb": 14.56,
+ "bf16_native": false,
+ "arch_list": [
+  "sm_75",
+  "sm_80",
+  "sm_86",
+  "sm_90",
+  "sm_100",
+  "sm_120"
+ ],
+ "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 70.00 W, 1590 MHz\nTesla T4, 580.178.04, 15360 MiB, 70.00 W, 1590 MHz",
+ "torch_supports_gpu_arch": true,
+ "scratch_disk_free_gb": 2513.0
+}
+[06:50:24] == integrity
+[06:50:24] bundle integrity ok (17 files)
+[06:50:24] == data
+[06:50:53] downloaded 13 train shards; sizes identical to local copy
+[06:50:53] == cache
+[06:50:53] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[06:52:36] == env: already done, skipping
+[06:52:36] == integrity: already done, skipping
+[06:52:36] == data: already done, skipping
+[06:52:36] == cache
+[06:52:36] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[06:55:53]    (rc=0) full output:
+{"images": 15789, "labels_reencoded_due_to_masks": 0, "bytes": 5361127242, "gb": 5.361, "seconds": 196.0, "limit_per_split": null}
+[06:55:53] cache built: {'images': 15789, 'labels_reencoded_due_to_masks': 0, 'bytes': 5361127242, 'gb': 5.361, 'seconds': 196.0, 'limit_per_split': None}
+[06:55:53] == checks
+[06:55:53] $ /usr/bin/python3 src/check_pipeline.py
+[06:56:22]    (rc=0) full output:
+{
+ "native_mask_values_seen": [
+  0,
+  1,
+  2,
+  3,
+  255
+ ],
+ "downscale_512_values_valid": true,
+ "flip_consistency": "ok (23/40 flipped)",
+ "brightness_mask_untouched": true,
+ "crop_shapes_ok": true,
+ "val_native_label_ok": true,
+ "normalised_input_imagenet": {
+  "shape": [
+   16,
+   3,
+   512,
+   512
+  ],
+  "channels_last": true,
+  "per_channel_mean": [
+   -1.059,
+   -0.953,
+   -0.727
+  ],
+  "per_channel_std": [
+   0.429,
+   0.439,
+   0.437
+  ]
+ },
+ "normalised_input_train_stats": {
+  "shape": [
+   16,
+   3,
+   512,
+   512
+  ],
+  "channels_last": true,
+  "per_channel_mean": [
+   0.131,
+   0.131,
+   0.131
+  ],
+  "per_channel_std": [
+   0.88,
+   0.88,
+   0.88
+  ]
+ }
+}
+[06:56:22] $ /usr/bin/python3 src/baselines.py
+[06:58:26]    (rc=0) full output:
+all_soil (reference doc)                      mIoU=0.0927 pixel_acc=0.3708 iou={'soil': 0.370755, 'bedrock': 0.0, 'sand': 0.0, 'bigrock': 0.0}
+all_bedrock (majority class, our addition)    mIoU=0.1242 pixel_acc=0.4967 iou={'soil': 0.0, 'bedrock': 0.49667, 'sand': 0.0, 'bigrock': 0.0}
+[06:58:26] $ /usr/bin/python3 src/verify_rgb.py
+[06:58:40]    (rc=0) full output:
+{
+ "1_pretrained_loaded": {
+  "conv1_weight_shape": [
+   64,
+   3,
+   7,
+   7
+  ],
+  "conv1_differs_from_random_init": true,
+  "bn1_running_mean_abs_mean": 0.0087,
+  "bn1_running_var_mean": 2.6527,
+  "random_init_bn1_running_var_mean": 1.0
+ },
+ "2_equivalence_replicated_vs_1ch_summed_kernel": {
+  "max_abs_logit_diff": 7.078051567077637e-08,
+  "max_abs_logit": 0.08687213808298111,
+  "argmax_agreement": 1.0
+ },
+ "2b_smp_in_channels1_equals_channel_sum": true,
+ "3_encoder_activations_imagenet": {
+  "input_mean_std": [
+   -0.958,
+   0.512
+  ],
+  "stage_active_fraction": [
+   0.804,
+   0.545,
+   0.335,
+   0.394
+  ],
+  "stage_mean": [
+   0.158,
+   0.087,
+   0.037,
+   0.228
+  ],
+  "stage_spatial_std": [
+   0.098,
+   0.104,
+   0.066,
+   0.335
+  ]
+ },
+ "3_encoder_activations_train_stats": {
+  "input_mean_std": [
+   0.039,
+   0.997
+  ],
+  "stage_active_fraction": [
+   0.784,
+   0.547,
+   0.326,
+   0.401
+  ],
+  "stage_mean": [
+   0.153,
+   0.094,
+   0.038,
+   0.236
+  ],
+  "stage_spatial_std": [
+   0.118,
+   0.118,
+   0.071,
+   0.361
+  ]
+ }
+}
+[06:58:40] baselines reproduce local values exactly
+[06:58:40] == precision
+[06:58:40] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[06:59:10]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 229.8, "img_per_s": 34.81, "peak_alloc_gb": 3.129, "peak_reserved_gb": 3.168, "loss_finite": true}
+[06:59:10]    -> ok 34.81 img/s 3.168 GB 
+[06:59:10] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 8 --prec fp16 --channels-last 0 --warmup 5 --iters 20
+[06:59:30]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 8, "prec": "fp16", "channels_last": false, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 252.7, "img_per_s": 31.65, "peak_alloc_gb": 3.128, "peak_reserved_gb": 3.246, "loss_finite": true}
+[06:59:30]    -> ok 31.65 img/s 3.246 GB 
+[06:59:30] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 8 --prec fp32 --channels-last 1 --warmup 5 --iters 20
+[07:01:49]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 8, "prec": "fp32", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 2979.8, "img_per_s": 2.68, "peak_alloc_gb": 5.328, "peak_reserved_gb": 6.15, "loss_finite": true}
+[07:01:49]    -> ok 2.68 img/s 6.15 GB 
+[07:01:49] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 8 --prec fp32 --channels-last 0 --warmup 5 --iters 20
+[07:02:32]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 8, "prec": "fp32", "channels_last": false, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 828.4, "img_per_s": 9.66, "peak_alloc_gb": 5.325, "peak_reserved_gb": 5.752, "loss_finite": true}
+[07:02:32]    -> ok 9.66 img/s 5.752 GB 
+[07:02:32] chosen precision=fp16 channels_last=True
+[07:02:32] == sweep
+[07:02:32] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 2 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:02:49]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 2, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 45.3, "img_per_s": 44.15, "peak_alloc_gb": 0.757, "peak_reserved_gb": 0.785, "loss_finite": true}
+[07:02:49]    -> ok 44.15 img/s 0.785 GB 
+[07:02:49] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 4 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:03:08]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 4, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 76.9, "img_per_s": 52.05, "peak_alloc_gb": 1.157, "peak_reserved_gb": 1.223, "loss_finite": true}
+[07:03:08]    -> ok 52.05 img/s 1.223 GB 
+[07:03:08] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:03:30]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 151.1, "img_per_s": 52.95, "peak_alloc_gb": 1.917, "peak_reserved_gb": 2.078, "loss_finite": true}
+[07:03:30]    -> ok 52.95 img/s 2.078 GB 
+[07:03:30] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 12 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:03:57]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 210.3, "img_per_s": 57.06, "peak_alloc_gb": 2.726, "peak_reserved_gb": 2.953, "loss_finite": true}
+[07:03:57]    -> ok 57.06 img/s 2.953 GB 
+[07:03:57] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 16 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:04:28]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 275.6, "img_per_s": 58.06, "peak_alloc_gb": 3.48, "peak_reserved_gb": 3.631, "loss_finite": true}
+[07:04:28]    -> ok 58.06 img/s 3.631 GB 
+[07:04:28] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 24 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:05:08]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 24, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 428.8, "img_per_s": 55.97, "peak_alloc_gb": 5.055, "peak_reserved_gb": 5.449, "loss_finite": true}
+[07:05:08]    -> ok 55.97 img/s 5.449 GB 
+[07:05:08] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 384 --bs 32 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:05:55]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 384, "bs": 32, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 567.4, "img_per_s": 56.4, "peak_alloc_gb": 6.59, "peak_reserved_gb": 7.258, "loss_finite": true}
+[07:05:55]    -> ok 56.4 img/s 7.258 GB 
+[07:05:55] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 2 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:06:12]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 2, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 72.1, "img_per_s": 27.72, "peak_alloc_gb": 1.058, "peak_reserved_gb": 1.096, "loss_finite": true}
+[07:06:12]    -> ok 27.72 img/s 1.096 GB 
+[07:06:12] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 4 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:06:31]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 4, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 136.7, "img_per_s": 29.25, "peak_alloc_gb": 1.746, "peak_reserved_gb": 1.812, "loss_finite": true}
+[07:06:31]    -> ok 29.25 img/s 1.812 GB 
+[07:06:31] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:06:59]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 264.1, "img_per_s": 30.29, "peak_alloc_gb": 3.129, "peak_reserved_gb": 3.168, "loss_finite": true}
+[07:06:59]    -> ok 30.29 img/s 3.168 GB 
+[07:06:59] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 12 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:07:34]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 376.8, "img_per_s": 31.85, "peak_alloc_gb": 4.509, "peak_reserved_gb": 4.816, "loss_finite": true}
+[07:07:34]    -> ok 31.85 img/s 4.816 GB 
+[07:07:34] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 16 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:08:15]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 528.1, "img_per_s": 30.3, "peak_alloc_gb": 5.897, "peak_reserved_gb": 6.578, "loss_finite": true}
+[07:08:15]    -> ok 30.3 img/s 6.578 GB 
+[07:08:15] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 24 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:09:10]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 24, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 785.7, "img_per_s": 30.55, "peak_alloc_gb": 8.656, "peak_reserved_gb": 9.496, "loss_finite": true}
+[07:09:10]    -> ok 30.55 img/s 9.496 GB 
+[07:09:10] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 512 --bs 32 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:10:21]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 512, "bs": 32, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 1042.3, "img_per_s": 30.7, "peak_alloc_gb": 11.428, "peak_reserved_gb": 13.568, "loss_finite": true}
+[07:10:21]    -> ok 30.7 img/s 13.568 GB 
+[07:10:21] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 2 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:10:40]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 2, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 105.2, "img_per_s": 19.0, "peak_alloc_gb": 1.458, "peak_reserved_gb": 1.559, "loss_finite": true}
+[07:10:40]    -> ok 19.0 img/s 1.559 GB 
+[07:10:40] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 4 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:11:03]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 4, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 210.1, "img_per_s": 19.04, "peak_alloc_gb": 2.547, "peak_reserved_gb": 2.623, "loss_finite": true}
+[07:11:03]    -> ok 19.04 img/s 2.623 GB 
+[07:11:03] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:11:40]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 414.5, "img_per_s": 19.3, "peak_alloc_gb": 4.703, "peak_reserved_gb": 5.047, "loss_finite": true}
+[07:11:40]    -> ok 19.3 img/s 5.047 GB 
+[07:11:40] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 12 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:12:27]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 624.4, "img_per_s": 19.22, "peak_alloc_gb": 6.877, "peak_reserved_gb": 7.947, "loss_finite": true}
+[07:12:27]    -> ok 19.22 img/s 7.947 GB 
+[07:12:27] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 16 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:13:26]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 828.5, "img_per_s": 19.31, "peak_alloc_gb": 9.024, "peak_reserved_gb": 9.945, "loss_finite": true}
+[07:13:26]    -> ok 19.31 img/s 9.945 GB 
+[07:13:26] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 24 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:14:50]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 24, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 1231.6, "img_per_s": 19.49, "peak_alloc_gb": 13.362, "peak_reserved_gb": 13.992, "loss_finite": true}
+[07:14:50]    -> ok 19.49 img/s 13.992 GB 
+[07:14:50] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 640 --bs 32 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:15:11]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 640, "bs": 32, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": false, "error": "OOM (within allocator cap)"}
+[07:15:11]    -> FAIL  img/s  GB OOM (within allocator cap)
+[07:15:11] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 2 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:15:33]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 2, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 154.9, "img_per_s": 12.91, "peak_alloc_gb": 1.919, "peak_reserved_gb": 2.016, "loss_finite": true}
+[07:15:33]    -> ok 12.91 img/s 2.016 GB 
+[07:15:33] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 4 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:16:01]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 4, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 304.2, "img_per_s": 13.15, "peak_alloc_gb": 3.48, "peak_reserved_gb": 3.58, "loss_finite": true}
+[07:16:01]    -> ok 13.15 img/s 3.58 GB 
+[07:16:01] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:16:47]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 601.5, "img_per_s": 13.3, "peak_alloc_gb": 6.59, "peak_reserved_gb": 7.264, "loss_finite": true}
+[07:16:47]    -> ok 13.3 img/s 7.264 GB 
+[07:16:47] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 12 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:17:52]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 899.9, "img_per_s": 13.33, "peak_alloc_gb": 9.725, "peak_reserved_gb": 10.686, "loss_finite": true}
+[07:17:52]    -> ok 13.33 img/s 10.686 GB 
+[07:17:52] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 16 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:19:14]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 1189.0, "img_per_s": 13.46, "peak_alloc_gb": 12.808, "peak_reserved_gb": 14.094, "loss_finite": true}
+[07:19:14]    -> ok 13.46 img/s 14.094 GB 
+[07:19:14] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 768 --bs 24 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:19:33]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 768, "bs": 24, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": false, "error": "OOM (within allocator cap)"}
+[07:19:33]    -> FAIL  img/s  GB OOM (within allocator cap)
+[07:19:33] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 1024 --bs 2 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:20:00]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 1024, "bs": 2, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 284.1, "img_per_s": 7.04, "peak_alloc_gb": 3.129, "peak_reserved_gb": 3.172, "loss_finite": true}
+[07:20:00]    -> ok 7.04 img/s 3.172 GB 
+[07:20:00] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 1024 --bs 4 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:20:44]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 1024, "bs": 4, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 542.0, "img_per_s": 7.38, "peak_alloc_gb": 5.897, "peak_reserved_gb": 6.566, "loss_finite": true}
+[07:20:44]    -> ok 7.38 img/s 6.566 GB 
+[07:20:44] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 1024 --bs 8 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:21:59]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 1024, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": true, "ms_per_step": 1068.9, "img_per_s": 7.48, "peak_alloc_gb": 11.426, "peak_reserved_gb": 13.568, "loss_finite": true}
+[07:21:59]    -> ok 7.48 img/s 13.568 GB 
+[07:21:59] $ /usr/bin/python3 src/bench_gpu.py synthetic --res 1024 --bs 12 --prec fp16 --channels-last 1 --warmup 5 --iters 20
+[07:22:20]    (rc=0) full output:
+RESULT {"mode": "synthetic", "res": 1024, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "vram_free_at_start_gb": 14.46, "vram_total_gb": 14.562, "alloc_cap_fraction": 0.976, "ok": false, "error": "OOM (within allocator cap)"}
+[07:22:20]    -> FAIL  img/s  GB OOM (within allocator cap)
+[07:22:20] == loader
+[07:22:20] $ /usr/bin/python3 src/bench_gpu.py loader --source cache --res 512 --bs 12 --workers 0 --steps 60
+[07:22:33]    (rc=0) full output:
+RESULT {"mode": "loader", "source": "cache", "workers": 0, "res": 512, "bs": 12, "resize_mode": "downscale", "first_batch_s": 0.41, "img_per_s": 73.66, "images_timed": 720, "peak_process_tree_rss_gb": 0.679, "peak_process_tree_private_gb": 0.337, "min_system_available_gb": 28.989, "commit_start_gb": 5.216, "peak_commit_gb": 5.385, "commit_limit_gb": 15.673}
+[07:22:33]    -> ok 73.66 img/s  GB 
+[07:22:33] $ /usr/bin/python3 src/bench_gpu.py loader --source cache --res 512 --bs 12 --workers 1 --steps 60
+[07:22:46]    (rc=0) full output:
+RESULT {"mode": "loader", "source": "cache", "workers": 1, "res": 512, "bs": 12, "resize_mode": "downscale", "first_batch_s": 0.49, "img_per_s": 71.86, "images_timed": 720, "peak_process_tree_rss_gb": 1.014, "peak_process_tree_private_gb": 0.649, "min_system_available_gb": 28.937, "commit_start_gb": 5.216, "peak_commit_gb": 6.293, "commit_limit_gb": 15.673}
+[07:22:46]    -> ok 71.86 img/s  GB 
+[07:22:46] $ /usr/bin/python3 src/bench_gpu.py loader --source cache --res 512 --bs 12 --workers 2 --steps 60
+[07:22:55]    (rc=0) full output:
+RESULT {"mode": "loader", "source": "cache", "workers": 2, "res": 512, "bs": 12, "resize_mode": "downscale", "first_batch_s": 0.52, "img_per_s": 139.9, "images_timed": 720, "peak_process_tree_rss_gb": 1.363, "peak_process_tree_private_gb": 0.966, "min_system_available_gb": 28.823, "commit_start_gb": 5.216, "peak_commit_gb": 7.235, "commit_limit_gb": 15.673}
+[07:22:55]    -> ok 139.9 img/s  GB 
+[07:22:55] $ /usr/bin/python3 src/bench_gpu.py loader --source cache --res 512 --bs 12 --workers 4 --steps 60
+[07:23:02]    (rc=0) full output:
+RESULT {"mode": "loader", "source": "cache", "workers": 4, "res": 512, "bs": 12, "resize_mode": "downscale", "first_batch_s": 0.64, "img_per_s": 185.27, "images_timed": 720, "peak_process_tree_rss_gb": 2.055, "peak_process_tree_private_gb": 1.602, "min_system_available_gb": 28.876, "commit_start_gb": 5.216, "peak_commit_gb": 9.268, "commit_limit_gb": 15.673}
+[07:23:02]    -> ok 185.27 img/s  GB 
+[07:23:02] == e2e
+[07:23:02] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 512 --bs 12 --workers 0 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[07:24:54]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 0, "res": 512, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 22.69, "data_wait_frac": 0.303, "ms_per_step": 528.8, "peak_alloc_gb": 4.52, "peak_reserved_gb": 4.664, "final_loss": 0.226, "est_epoch_min": 10.4, "peak_process_tree_rss_gb": 1.991, "peak_process_tree_private_gb": 1.381, "min_system_available_gb": 27.989, "commit_start_gb": 5.216, "peak_commit_gb": 6.928, "commit_limit_gb": 15.673}
+[07:24:54]    -> ok 22.69 img/s 4.664 GB 
+[07:24:54] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 384 --bs 16 --workers 0 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[07:26:33]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 0, "res": 384, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 34.57, "data_wait_frac": 0.424, "ms_per_step": 462.9, "peak_alloc_gb": 3.477, "peak_reserved_gb": 3.617, "final_loss": 0.283, "est_epoch_min": 6.8, "peak_process_tree_rss_gb": 1.98, "peak_process_tree_private_gb": 1.369, "min_system_available_gb": 27.996, "commit_start_gb": 5.216, "peak_commit_gb": 7.064, "commit_limit_gb": 15.673}
+[07:26:33]    -> ok 34.57 img/s 3.617 GB 
+[07:26:33] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 768 --bs 16 --workers 0 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[07:31:17]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 0, "res": 768, "bs": 16, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 11.04, "data_wait_frac": 0.182, "ms_per_step": 1449.6, "peak_alloc_gb": 12.819, "peak_reserved_gb": 13.342, "final_loss": 0.2916, "est_epoch_min": 21.3, "peak_process_tree_rss_gb": 2.045, "peak_process_tree_private_gb": 1.388, "min_system_available_gb": 27.918, "commit_start_gb": 5.216, "peak_commit_gb": 7.115, "commit_limit_gb": 15.673}
+[07:31:17]    -> ok 11.04 img/s 13.342 GB 
+[07:31:17] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 1024 --bs 8 --workers 0 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[07:35:14]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 0, "res": 1024, "bs": 8, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 6.83, "data_wait_frac": 0.091, "ms_per_step": 1171.2, "peak_alloc_gb": 11.433, "peak_reserved_gb": 12.576, "final_loss": 0.5419, "est_epoch_min": 34.5, "peak_process_tree_rss_gb": 2.02, "peak_process_tree_private_gb": 1.394, "min_system_available_gb": 27.924, "commit_start_gb": 5.216, "peak_commit_gb": 7.075, "commit_limit_gb": 15.673}
+[07:35:14]    -> ok 6.83 img/s 12.576 GB 
+[07:35:14] == pilot
+[07:35:14] $ /usr/bin/python3 src/pilot_norm.py --norm imagenet --seed 0 --steps 600 --bs 8 --res 512 --workers 0 --prec fp16 --channels-last 1 --tag TeslaT4
+[07:39:50]    (rc=0) full output:
+{"norm": "imagenet", "seed": 0, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 225.4, "val_seconds": 44.9, "loss_first50": 0.8893, "loss_last50": 0.2543, "val": {"mIoU": 0.7024525616034996, "pixel_acc": 0.9186111006501573, "iou": {"soil": 0.865277, "bedrock": 0.873492, "sand": 0.838478, "bigrock": 0.232563}}}
+[07:39:50] {"norm": "imagenet", "seed": 0, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 225.4, "val_seconds": 44.9, "loss_first50": 0.8893, "loss_last50": 0.2543, "val": {"mIoU": 0.7024525616034996, "pixel_acc": 
+[07:39:50] $ /usr/bin/python3 src/pilot_norm.py --norm train_stats --seed 0 --steps 600 --bs 8 --res 512 --workers 0 --prec fp16 --channels-last 1 --tag TeslaT4
+[07:44:27]    (rc=0) full output:
+{"norm": "train_stats", "seed": 0, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 225.9, "val_seconds": 44.8, "loss_first50": 0.8632, "loss_last50": 0.2627, "val": {"mIoU": 0.6843913434413582, "pixel_acc": 0.904016688497597, "iou": {"soil": 0.82738, "bedrock": 0.861195, "sand": 0.810231, "bigrock": 0.23876}}}
+[07:44:27] {"norm": "train_stats", "seed": 0, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 225.9, "val_seconds": 44.8, "loss_first50": 0.8632, "loss_last50": 0.2627, "val": {"mIoU": 0.6843913434413582, "pixel_acc
+[07:44:27] $ /usr/bin/python3 src/pilot_norm.py --norm imagenet --seed 1 --steps 600 --bs 8 --res 512 --workers 0 --prec fp16 --channels-last 1 --tag TeslaT4
+[07:49:04]    (rc=0) full output:
+{"norm": "imagenet", "seed": 1, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 226.0, "val_seconds": 45.0, "loss_first50": 0.7864, "loss_last50": 0.2991, "val": {"mIoU": 0.7052248767753403, "pixel_acc": 0.9268798748399398, "iou": {"soil": 0.892691, "bedrock": 0.88273, "sand": 0.846659, "bigrock": 0.198819}}}
+[07:49:04] {"norm": "imagenet", "seed": 1, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 226.0, "val_seconds": 45.0, "loss_first50": 0.7864, "loss_last50": 0.2991, "val": {"mIoU": 0.7052248767753403, "pixel_acc": 
+[07:49:04] $ /usr/bin/python3 src/pilot_norm.py --norm train_stats --seed 1 --steps 600 --bs 8 --res 512 --workers 0 --prec fp16 --channels-last 1 --tag TeslaT4
+[07:53:41]    (rc=0) full output:
+{"norm": "train_stats", "seed": 1, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 226.0, "val_seconds": 44.7, "loss_first50": 0.7829, "loss_last50": 0.3064, "val": {"mIoU": 0.6924476050441549, "pixel_acc": 0.916120061072085, "iou": {"soil": 0.887214, "bedrock": 0.862473, "sand": 0.838486, "bigrock": 0.181618}}}
+[07:53:41] {"norm": "train_stats", "seed": 1, "val_images": 1659, "steps": 600, "bs": 8, "res": 512, "lr": 0.0002, "prec": "fp16", "channels_last": true, "workers": 0, "gpu": "Tesla T4", "torch": "2.11.0+cu130", "smp": "0.6.0", "images_seen": 4800, "epoch_fraction": 0.34, "train_seconds": 226.0, "val_seconds": 44.7, "loss_first50": 0.7829, "loss_last50": 0.3064, "val": {"mIoU": 0.6924476050441549, "pixel_acc
+[07:53:41] == package

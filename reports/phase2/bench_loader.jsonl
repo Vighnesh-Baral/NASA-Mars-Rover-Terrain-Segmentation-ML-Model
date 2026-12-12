@@ -1,0 +1,13 @@
+{"mode": "loader", "source": "parquet", "workers": 0, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 0.89, "img_per_s": 17.69, "images_timed": 480, "peak_process_tree_rss_gb": 1.7, "peak_process_tree_private_gb": 2.586, "min_system_available_gb": 1.524, "commit_start_gb": 20.3, "peak_commit_gb": 21.602, "commit_limit_gb": 23.131}
+{"mode": "loader", "source": "cache", "workers": 0, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 0.22, "img_per_s": 60.96, "images_timed": 480, "peak_process_tree_rss_gb": 0.695, "peak_process_tree_private_gb": 1.513, "min_system_available_gb": 3.344, "commit_start_gb": 19.372, "peak_commit_gb": 19.721, "commit_limit_gb": 22.916}
+{"mode": "loader", "source": "parquet", "workers": 1, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 2.91, "img_per_s": 18.94, "images_timed": 480, "peak_process_tree_rss_gb": 2.377, "peak_process_tree_private_gb": 4.045, "min_system_available_gb": 2.093, "commit_start_gb": 19.098, "peak_commit_gb": 21.939, "commit_limit_gb": 22.74}
+{"mode": "loader", "source": "cache", "workers": 1, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 2.41, "img_per_s": 68.99, "images_timed": 480, "peak_process_tree_rss_gb": 1.238, "peak_process_tree_private_gb": 2.792, "min_system_available_gb": 3.211, "commit_start_gb": 19.144, "peak_commit_gb": 20.748, "commit_limit_gb": 22.6}
+MemoryError: Caught MemoryError in DataLoader worker process 1.
+MemoryError
+{"mode": "loader", "source": "cache", "workers": 2, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 4.72, "img_per_s": 107.23, "images_timed": 480, "peak_process_tree_rss_gb": 1.805, "peak_process_tree_private_gb": 4.089, "min_system_available_gb": 2.455, "commit_start_gb": 19.1, "peak_commit_gb": 22.542, "commit_limit_gb": 22.584}
+OSError: [WinError 1455] The paging file is too small for this operation to complete
+pyarrow.lib.ArrowMemoryError: Caught ArrowMemoryError in DataLoader worker process 0.
+  File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowMemoryError: realloc of size 11479040 failed
+{"mode": "loader", "source": "cache", "workers": 3, "res": 512, "bs": 8, "resize_mode": "downscale", "first_batch_s": 7.31, "img_per_s": 188.47, "images_timed": 480, "peak_process_tree_rss_gb": 2.362, "peak_process_tree_private_gb": 5.379, "min_system_available_gb": 2.043, "commit_start_gb": 19.68, "peak_commit_gb": 23.734, "commit_limit_gb": 23.009}

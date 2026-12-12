@@ -1,0 +1,65 @@
+# Phase 2: paused (resume point)
+
+Paused at the user's request on 2026-12-12, after the GPU synthetic sweep.
+
+## Done
+- Phase 1 adjustments: `manifests/split_v1.csv`, `exclusions_v1.csv`, `split_v1_summary.json` (seed 0, site-grouped, 12-sol buffer).
+- Test-image overlap check: `manifests/test_image_overlap.json`. 0 annotation bytes were read.
+- Training-only stats and class weights: `manifests/train_stats_v1.json`.
+- Pipeline (`src/data.py`, `src/metrics.py`). All checks pass: `reports/phase2/pipeline_checks.json`.
+- Subset cache of 3,000 images: `data/cache/files_subset`.
+- Loader benchmark: `reports/phase2/bench_loader.jsonl`.
+  - Cache is 3.4–10× faster than parquet.
+  - Parquet runs out of memory at 2 or more workers.
+- GPU synthetic sweep: `reports/phase2/bench_gpu_synthetic.jsonl` (via `scripts/run_gpu_sweep.sh`).
+
+## Sweep caveats (check first on resume)
+- 1024 at batch 4 (bf16) hung for 24 min: GPU at 0%, one CPU core busy. It was killed manually and is logged as not viable.
+- fp16 and fp32 results came after the hang and look suspicious:
+  - fp16 at 512 ran at about 8–9 img/s at every batch size, against 34 img/s for bf16.
+  - fp16 at batch 12 fit, while bf16 at batch 12 ran out of memory.
+- Possible cause: the GPU clocked down, or state left over from the hang. Before using these numbers, re-run
+  `bench_gpu.py synthetic --res 512 --bs 8 --prec bf16` and then fp16 at batch 8, with the laptop on AC power.
+
+## Update 2026-12-12 (session 2)
+- Precision re-check: fp16 is about 4× slower because cuDNN's half-precision BatchNorm kernels are slow with channels-last. Use bf16. See `precision_finding.json`.
+- Full cache built: `data/cache/files_v1` (15,789 images, 5.36 GB).
+- Baselines on validation: all-soil mIoU 0.093, all-bedrock mIoU 0.124. See `baselines_val.json`.
+- RGB replication verified. See `rgb_verification.json`.
+- **BLOCKED:** the end-to-end benchmark failed on the Windows commit limit (19.8 GB; page file shrank to 4.7 GB).
+  Training needs about 7.7 GB of commit; about 4.1 GB is free. See `memory_finding.json`.
+  The user must choose: enlarge the page file on F:, close apps, or use Kaggle.
+- Still to do after unblocking: `scripts/run_e2e.sh`, the normalisation pilot, and the report.
+
+## Page-file change (applied by the user, then restart)
+- Before: automatic management for all drives; C:\pagefile.sys 4,685 MB; commit limit 19.8 GB; crash dumps = small memory dump (minidump), no dedicated dump file.
+- Agreed target:
+  - C: custom 2,048–4,096 MB, kept so that minidumps still work.
+  - F: custom initial 16,384 MB, maximum 20,480 MB. This keeps ≥10 GB free on F: (34,151 MB free before).
+- After restart, verify:
+  - the commit limit (expected about 33–36 GB)
+  - free space on F:
+  - that nothing unexpected is using memory
+- Then re-run only `scripts/run_e2e.sh` (bf16, 1 worker first) and the normalisation pilot. No full training.
+
+## Remaining (in order)
+1. Build the full cache:
+   `source scripts/env.sh && .venv/Scripts/python.exe -I src/build_cache.py data/cache/files_v1`
+2. Baselines on validation: `src/baselines.py`
+3. RGB replication check: `src/verify_rgb.py`
+4. End-to-end benchmark: `src/bench_gpu.py e2e`, cache source, workers 1 and 2, 512 at batch 8 (plus 384 at batch 12 and 768 at batch 4).
+5. Normalisation pilot: `src/pilot_norm.py --norm {imagenet,train_stats} --seed {0,1} --steps 600`
+6. Phase 2 report and recommended training configuration. Then stop for user approval before Phase 3.
+
+Always `source scripts/env.sh` first. Keep everything on F:; C: is nearly full.
+
+## Update 2026-12-12: cloud route chosen (Option 3)
+- The user chose Kaggle/Colab for GPU work. No BitLocker or further virtual-memory changes.
+- F: page-file removal steps are in `PAGEFILE_F_REMOVAL.md`; the user applies them.
+- Status and next steps: `reports/PHASE2_REPORT.md` §5 and §8. The bundle is `dist/mars_seg_phase2_cloud_v1.zip`.
+- Waiting on: `phase2_cloud_results.zip` → `reports/phase2/cloud/`, then fill report §6/§7 and stop for approval.
+
+## Update 2026-12-12: Phase 2 complete
+- The Kaggle T4 full run was analysed; results are in `reports/phase2/cloud/` (zip kept, extracted copy alongside).
+- The final report is `reports/PHASE2_REPORT.md` §6–11. The proposed config is `reports/phase2/final_config_proposed_v1.json`.
+- Waiting on: user approval of the §8 configuration, then the Phase 3 design. No training started.

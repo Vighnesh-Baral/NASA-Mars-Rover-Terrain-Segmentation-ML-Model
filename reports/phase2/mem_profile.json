@@ -1,0 +1,50 @@
+{
+ "stages": [
+  {
+   "stage": "python start",
+   "private_gb": 0.01,
+   "rss_gb": 0.017
+  },
+  {
+   "stage": "import torch",
+   "private_gb": 1.215,
+   "rss_gb": 0.498
+  },
+  {
+   "stage": "import pandas+pyarrow",
+   "private_gb": 1.247,
+   "rss_gb": 0.539
+  },
+  {
+   "stage": "CUDA context init",
+   "private_gb": 1.492,
+   "rss_gb": 0.665
+  },
+  {
+   "stage": "model on GPU",
+   "private_gb": 1.774,
+   "rss_gb": 0.84
+  },
+  {
+   "stage": "3 train steps (cudnn.benchmark=True)",
+   "private_gb": 6.411,
+   "rss_gb": 2.033
+  },
+  {
+   "stage": "pinned batch buffer",
+   "private_gb": 6.413,
+   "rss_gb": 2.036
+  },
+  {
+   "stage": "main after 1 worker started",
+   "private_gb": 6.424,
+   "rss_gb": 2.046
+  }
+ ],
+ "worker_processes": [
+  {
+   "pid": 10344,
+   "private_gb": 1.289
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "bundle_version": "v2",
+ "bundle_sha256": {
+  "src/project_env.py": "583af811563745bbc9a641f7bbe697508f6653e072b63d1a60b9bc88cdfe52ce",
+  "src/data.py": "69eb3276737d895ba04d1c98c035d563213591aaa2b0d46042870c0f04937b36",
+  "src/metrics.py": "fc7fcf0740224e4d7cda630983ca3c514d82997e6c833a0b18e745c13a780e89",
+  "src/build_cache.py": "8ca113b63f8b98d056e71bb02772e93a3aad4be0ae4343947160f0ff166ddf1b",
+  "src/baselines.py": "b53f4084dbe75c128aca04fbbdf607b0a405d724ba5f37ae7bfb2d929774fe29",
+  "src/check_pipeline.py": "21556247400201a4f2cf24ed4391df1f9fcf6c894d8745c7e5b8a329b538322e",
+  "src/verify_rgb.py": "71ef733117b4fb120e5e40f8ae51381e2d3d5dd3d42e78fd25d0579f6d48ced0",
+  "src/bench_gpu.py": "e41b28bdc9f9d3138d2d0f64892d980610a9f24beeca98d6ff5b364e4a03d9f7",
+  "src/pilot_norm.py": "53ac6e65f672867d453b317fa6cfa6b806f2e4576b1887bf33388d78020b389d",
+  "manifests/split_v1.csv": "96915d9ed2348bd8c8e119c7c045247777019b1d8b3e8263aca00001b764dac4",
+  "manifests/split_v1_summary.json": "9a542ab1a549530ea7c860ab5005a761ebefba3d924e6f2bd16d3919c754a717",
+  "manifests/exclusions_v1.csv": "832dd298a7f5e31b208389649f6262567844ef383943b15be864dc67e90d9edf",
+  "manifests/train_stats_v1.json": "aaf3bc5e71d7f65907aee534ba99b5fcef462ba8c935a30096d77d98a95daece",
+  "cloud/cloud_phase2.py": "03944f4592b7c92ff65edcfac2379bfc630d329e60819002ac15b8b598885d4b",
+  "cloud/requirements-cloud.txt": "5b1c18e75a52ff5bf8b6ebaf20104bf96076475781f70c4f86df6ee719ec0e7b",
+  "cloud/phase2_cloud.ipynb": "f1f766399167cb72be609bbc42a16dbedb0f29e3d154a9661e25b495456fbabb",
+  "cloud/README.md": "6629050be919d426fe1f2b155afde266d2e6e92099c2498245312820b7d58077",
+  "src/train.py": "ae65afe343bcc308275f3e29f3c554a5f089c055c2635a2a25061016e01c8c83",
+  "cloud/cloud_phase3.py": "e593b34365e02f6db1b42e95e827b4f604847ee19c79079171cc90ff7203b96a",
+  "cloud/phase3_train.ipynb": "f14ce63452fcf872b0eb9e13cfdf2d2d26b0974c28b8f3cb5c510879145e5792",
+  "cloud/train_config_v1.json": "0fa1e37fa2146f8f639ab682f7729725a8b53476a33be5405cb496378c05434a"
+ },
+ "train_shard_sizes": {
+  "train-00000-of-00013.parquet": 474774954,
+  "train-00001-of-00013.parquet": 475743973,
+  "train-00002-of-00013.parquet": 470666673,
+  "train-00003-of-00013.parquet": 475585368,
+  "train-00004-of-00013.parquet": 475106461,
+  "train-00005-of-00013.parquet": 469552816,
+  "train-00006-of-00013.parquet": 472512964,
+  "train-00007-of-00013.parquet": 469576917,
+  "train-00008-of-00013.parquet": 472238193,
+  "train-00009-of-00013.parquet": 473277779,
+  "train-00010-of-00013.parquet": 478571147,
+  "train-00011-of-00013.parquet": 468078945,
+  "train-00012-of-00013.parquet": 464911583
+ },
+ "cache_info": {
+  "images": 15789,
+  "labels_reencoded_due_to_masks": 0,
+  "bytes": 5361127242,
+  "gb": 5.361,
+  "seconds": 142.9,
+  "limit_per_split": null
+ },
+ "baselines_val": {
+  "all_soil (reference doc)": {
+   "mIoU": 0.092689,
+   "labelled_pixels": 969557859
+  },
+  "all_bedrock (majority class, our addition)": {
+   "mIoU": 0.124168,
+   "labelled_pixels": 969557859
+  }
+ },
+ "local_reference_rtx4050": {
+  "bf16_512_bs8_synthetic_img_per_s": 34.5,
+  "note": "see reports/phase2/bench_gpu_synthetic.jsonl"
+ }
+}

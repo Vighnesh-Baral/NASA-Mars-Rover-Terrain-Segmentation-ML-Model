@@ -1,0 +1,53 @@
+{
+ "native_mask_values_seen": [
+  0,
+  1,
+  2,
+  3,
+  255
+ ],
+ "downscale_512_values_valid": true,
+ "flip_consistency": "ok (21/40 flipped)",
+ "brightness_mask_untouched": true,
+ "crop_shapes_ok": true,
+ "val_native_label_ok": true,
+ "parquet_vs_cache_identical": "ok (30 images)",
+ "normalised_input_imagenet": {
+  "shape": [
+   16,
+   3,
+   512,
+   512
+  ],
+  "channels_last": true,
+  "per_channel_mean": [
+   -1.059,
+   -0.953,
+   -0.727
+  ],
+  "per_channel_std": [
+   0.429,
+   0.439,
+   0.437
+  ]
+ },
+ "normalised_input_train_stats": {
+  "shape": [
+   16,
+   3,
+   512,
+   512
+  ],
+  "channels_last": true,
+  "per_channel_mean": [
+   0.131,
+   0.131,
+   0.131
+  ],
+  "per_channel_std": [
+   0.88,
+   0.88,
+   0.88
+  ]
+ }
+}

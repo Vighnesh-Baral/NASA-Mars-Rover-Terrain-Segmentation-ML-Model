@@ -1,0 +1,68 @@
+{
+ "1_pretrained_loaded": {
+  "conv1_weight_shape": [
+   64,
+   3,
+   7,
+   7
+  ],
+  "conv1_differs_from_random_init": true,
+  "bn1_running_mean_abs_mean": 0.0087,
+  "bn1_running_var_mean": 2.6527,
+  "random_init_bn1_running_var_mean": 1.0
+ },
+ "2_equivalence_replicated_vs_1ch_summed_kernel": {
+  "max_abs_logit_diff": 1.360476016998291e-05,
+  "max_abs_logit": 0.08904127031564713,
+  "argmax_agreement": 1.0
+ },
+ "2b_smp_in_channels1_equals_channel_sum": true,
+ "3_encoder_activations_imagenet": {
+  "input_mean_std": [
+   -0.821,
+   0.486
+  ],
+  "stage_active_fraction": [
+   0.803,
+   0.544,
+   0.339,
+   0.397
+  ],
+  "stage_mean": [
+   0.157,
+   0.086,
+   0.037,
+   0.235
+  ],
+  "stage_spatial_std": [
+   0.096,
+   0.102,
+   0.065,
+   0.344
+  ]
+ },
+ "3_encoder_activations_train_stats": {
+  "input_mean_std": [
+   0.317,
+   0.943
+  ],
+  "stage_active_fraction": [
+   0.784,
+   0.546,
+   0.329,
+   0.395
+  ],
+  "stage_mean": [
+   0.152,
+   0.092,
+   0.038,
+   0.235
+  ],
+  "stage_spatial_std": [
+   0.115,
+   0.115,
+   0.07,
+   0.369
+  ]
+ }
+}

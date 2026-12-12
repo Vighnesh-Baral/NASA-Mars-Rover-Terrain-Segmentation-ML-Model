@@ -1,0 +1,15 @@
+{
+ "finding": "fp16 training steps run ~4x slower than bf16 on this setup",
+ "measured_img_per_s_512": {
+  "bf16_bs8": 34.5,
+  "fp16_bs8": 7.98,
+  "bf16_bs4": 33.79,
+  "fp16_bs4": 8.81,
+  "fp32_bs4": 6.45,
+  "bf16_bs8_repeat": 34.42
+ },
+ "raw_kernels": "fp16 and bf16 matmul (13.2 vs 16.6 TFLOPS) and conv speed are equivalent -> not a hardware limit",
+ "root_cause": "torch.profiler: in fp16 autocast, BatchNorm with channels_last dispatches to cuDNN half BN kernels (bn_fw_tr_1C11_singleread / bn_bw_1C11_singleread) taking 74% of GPU time; bf16 uses PyTorch native channels_last BN kernels",
+ "conditions": "AC power, Turbo plan, GPU idle before runs; torch 2.14.1+cu130, cuDNN 9.24",
+ "decision": "use bf16 autocast (no GradScaler needed); fp16 not recommended for this stack"
+}

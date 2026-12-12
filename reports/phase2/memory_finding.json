@@ -1,0 +1,49 @@
+{
+ "finding": "Local training is blocked by Windows commit (virtual memory) limit, not by GPU VRAM or physical RAM",
+ "measured_private_commit_gb": {
+  "import torch": 1.22,
+  "CUDA context": 1.49,
+  "model on GPU": 1.77,
+  "after first train steps (cuDNN/cuBLAS kernels loaded)": 6.37,
+  "per DataLoader worker (imports torch)": 1.29
+ },
+ "working_set_gb_training_process": 2.0,
+ "cudnn_benchmark_off": "5.70 GB commit, 32.3 img/s (vs 6.34 GB, 34.5 img/s on) - no meaningful saving",
+ "CUDA_MODULE_LOADING": "LAZY (default) 6.37 GB; EAGER loads all kernels into VRAM -> GPU OOM",
+ "system_state_2026-12-12": {
+  "commit_limit_gb": 19.8,
+  "commit_used_idle_gb": 15.7,
+  "pagefile": "C:\\pagefile.sys 4.7 GB (system-managed, shrank from ~9 GB)",
+  "C_free_gb": 3.9
+ },
+ "requirement_gb": {
+  "training process": 6.4,
+  "1 worker": 1.3,
+  "total": 7.7,
+  "available_now": 4.1
+ },
+ "e2e_failures": "512/bs8 w1 and w2: WinError 1455 paging file too small; later runs: allocation failures reported as OOM (pinned/host commit)",
+ "options": [
+  "enlarge page file on F: (user system setting, admin + reboot)",
+  "close browsers / other apps during training",
+  "use Kaggle/Colab GPU"
+ ],
+ "after_pagefile_change_2026-12-12_restart": {
+  "configured": "c:\\pagefile.sys 2048-4096 MB, f:\\pagefile.sys 16384-20480 MB, automatic management off",
+  "active_page_files": "C: only (Win32_PageFileUsage, \\Paging File(*) counters, GetPerformanceInfo agree)",
+  "F_pagefile_on_disk": "F:\\pagefile.sys 16384 MB created but NOT attached",
+  "commit_limit_gb": 17.27,
+  "commit_used_gb": 12.14,
+  "headroom_gb": 5.13,
+  "free_space_mb": {
+   "C": 7310,
+   "F": 17767
+  },
+  "bitlocker": {
+   "C": "On",
+   "F": "On"
+  },
+  "probable_cause": "F: is a BitLocker data volume (likely auto-unlock); page files are created early in boot, before such volumes unlock. Not confirmed (admin needed for manage-bde -status F:).",
+  "crash_dumps": "minidump via C: page file - still supported"
+ }
+}

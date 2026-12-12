@@ -1,0 +1,158 @@
+{
+ "version": "v1",
+ "seed": 0,
+ "trials": 5000,
+ "selected_trial": 2517,
+ "method": "site-grouped holdout (target 10% images, +/-1.5pp), val big-rock share >= 0.75x overall, min L1 class-share gap; then drop train images on sols shared with val (sol buffer)",
+ "total_train_split_rows": 18130,
+ "counts": {
+  "train": 14130,
+  "val": 1659,
+  "excluded_total": 2341,
+  "excluded_by_reason": {
+   "unlabelled (no label_mask; pool expected to contain expert-test images)": 2063,
+   "label_all_255 (no labelled pixel)": 163,
+   "sol_buffer (train image on a sol shared with a validation site)": 110,
+   "not_an_image (text file stored in image column)": 3,
+   "conflicting_duplicate (identical pixels, different labels)": 2
+  }
+ },
+ "val_sites": [
+  "014",
+  "016",
+  "024",
+  "031",
+  "040",
+  "054",
+  "056"
+ ],
+ "val_per_site": [
+  {
+   "site": "014",
+   "images": 118,
+   "sol_min": 372,
+   "sol_max": 380,
+   "n_sols": 9
+  },
+  {
+   "site": "016",
+   "images": 133,
+   "sol_min": 390,
+   "sol_max": 406,
+   "n_sols": 12
+  },
+  {
+   "site": "024",
+   "images": 117,
+   "sol_min": 472,
+   "sol_max": 494,
+   "n_sols": 10
+  },
+  {
+   "site": "031",
+   "images": 279,
+   "sol_min": 589,
+   "sol_max": 631,
+   "n_sols": 25
+  },
+  {
+   "site": "040",
+   "images": 249,
+   "sol_min": 705,
+   "sol_max": 733,
+   "n_sols": 19
+  },
+  {
+   "site": "054",
+   "images": 535,
+   "sol_min": 1301,
+   "sol_max": 1376,
+   "n_sols": 57
+  },
+  {
+   "site": "056",
+   "images": 228,
+   "sol_min": 1405,
+   "sol_max": 1433,
+   "n_sols": 19
+  }
+ ],
+ "buffer_sols": [
+  372,
+  390,
+  406,
+  494,
+  589,
+  631,
+  705,
+  733,
+  1301,
+  1376,
+  1405,
+  1433
+ ],
+ "buffer_images": 110,
+ "train_sites": 69,
+ "train_sols": 1290,
+ "val_sols": 151,
+ "train_sol_range": [
+  2,
+  2579
+ ],
+ "class_distribution": {
+  "train": {
+   "soil": {
+    "pixels": 3089906850,
+    "share": 0.37121
+   },
+   "bedrock": {
+    "pixels": 4153672803,
+    "share": 0.499
+   },
+   "sand": {
+    "pixels": 1004454213,
+    "share": 0.12067
+   },
+   "bigrock": {
+    "pixels": 75941483,
+    "share": 0.00912
+   }
+  },
+  "val": {
+   "soil": {
+    "pixels": 359468723,
+    "share": 0.37076
+   },
+   "bedrock": {
+    "pixels": 481550346,
+    "share": 0.49667
+   },
+   "sand": {
+    "pixels": 118549116,
+    "share": 0.12227
+   },
+   "bigrock": {
+    "pixels": 9989674,
+    "share": 0.0103
+   }
+  }
+ },
+ "images_containing_class": {
+  "train": {
+   "soil": 6996,
+   "bedrock": 9243,
+   "sand": 4829,
+   "bigrock": 1893
+  },
+  "val": {
+   "soil": 852,
+   "bedrock": 1049,
+   "sand": 538,
+   "bigrock": 317
+  }
+ },
+ "leakage_checks": {
+  "shared_sites": 0,
+  "shared_sols": 0
+ }
+}

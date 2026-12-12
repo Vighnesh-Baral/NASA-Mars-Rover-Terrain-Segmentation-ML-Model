@@ -1,0 +1,59 @@
+{
+ "split_version": "v1",
+ "portion": "train",
+ "n_images": 14130,
+ "intensity": {
+  "mean_0_255": 58.1153,
+  "std_0_255": 28.4878,
+  "mean_01": 0.227903,
+  "std_01": 0.111717,
+  "method": "exact population stats over all pixels of all training images (greyscale, raw 1024x1024)"
+ },
+ "normalisation_candidates": {
+  "imagenet": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "note": "encoder default; grey replicated to 3 channels"
+  },
+  "train_stats": {
+   "mean": [
+    0.227903,
+    0.227903,
+    0.227903
+   ],
+   "std": [
+    0.111717,
+    0.111717,
+    0.111717
+   ],
+   "note": "computed from the training portion only; same value on all 3 replicated channels"
+  }
+ },
+ "class_pixels_train": {
+  "soil": 3089906850,
+  "bedrock": 4153672803,
+  "sand": 1004454213,
+  "bigrock": 75941483
+ },
+ "class_share_train": {
+  "soil": 0.371206,
+  "bedrock": 0.499001,
+  "sand": 0.12067,
+  "bigrock": 0.009123
+ },
+ "class_weights_doc_formula": {
+  "soil": 0.628794,
+  "bedrock": 0.500999,
+  "sand": 0.87933,
+  "bigrock": 0.990877
+ },
+ "class_weights_note": "w = 1 - share over labelled (non-255) training pixels; validation and expert-test labels not used"
+}

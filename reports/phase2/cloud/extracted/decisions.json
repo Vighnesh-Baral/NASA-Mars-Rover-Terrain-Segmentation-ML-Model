@@ -1,0 +1,20 @@
+{
+ "stage_seconds_env": 8.3,
+ "stage_seconds_integrity": 0.0,
+ "stage_seconds_data": 29.5,
+ "stage_seconds_cache": 196.7,
+ "stage_seconds_checks": 167.9,
+ "precision": "fp16",
+ "channels_last": 1,
+ "precision_basis": "fastest at 512/bs8: 34.81 img/s",
+ "stage_seconds_precision": 231.3,
+ "bench_bs_512": 12,
+ "max_bs_512": 32,
+ "bs_basis": ">=97% of best 512 throughput (31.85 img/s), bs>=8 preferred",
+ "stage_seconds_sweep": 1188.2,
+ "workers": 0,
+ "workers_basis": "fewest workers giving >=1.5x the GPU's 31.85 img/s at 512",
+ "stage_seconds_loader": 42.5,
+ "stage_seconds_e2e": 731.3,
+ "stage_seconds_pilot": 1107.5
+}

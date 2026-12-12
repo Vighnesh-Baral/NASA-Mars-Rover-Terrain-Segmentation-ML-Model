@@ -1,0 +1,18 @@
+{
+ "files": {
+  "train-00000-of-00013.parquet": 474774954,
+  "train-00001-of-00013.parquet": 475743973,
+  "train-00002-of-00013.parquet": 470666673,
+  "train-00003-of-00013.parquet": 475585368,
+  "train-00004-of-00013.parquet": 475106461,
+  "train-00005-of-00013.parquet": 469552816,
+  "train-00006-of-00013.parquet": 472512964,
+  "train-00007-of-00013.parquet": 469576917,
+  "train-00008-of-00013.parquet": 472238193,
+  "train-00009-of-00013.parquet": 473277779,
+  "train-00010-of-00013.parquet": 478571147,
+  "train-00011-of-00013.parquet": 468078945,
+  "train-00012-of-00013.parquet": 464911583
+ },
+ "size_mismatches": {}
+}

@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------- Claude / AI assistant files
+.claude/
+.claude*
+CLAUDE.md
+CLAUDE.local.md
+*claude*
+*Claude*
+.mcp.json
+
+# ---------------------------------------------------------------- Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- Datasets, caches and temporary files
+# data/ holds the raw AI4Mars parquet shards (~6 GB), the image cache (~5 GB), HF/torch caches and temp files.
+data/
+*.parquet
+*.arrow
+.cache/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+
+# ---------------------------------------------------------------- Model checkpoints and training outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+# Cloud results archives can contain best.pt (~100 MB); keep only the small Phase 2 archive (no checkpoints).
+*_results.zip
+!reports/phase2/cloud/phase2_cloud_results.zip
+
+# ---------------------------------------------------------------- Build outputs (rebuild with scripts/make_cloud_bundle.py)
+dist/
+
+# ---------------------------------------------------------------- Credentials and secrets
+.env
+.env.*
+kaggle.json
+.kaggle/
+.huggingface/
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*.json
+secrets*
+.netrc
+
+# ---------------------------------------------------------------- Logs (run logs under reports/ are kept as evidence)
+*.log
+!reports/**/*.log
+
+# ---------------------------------------------------------------- Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

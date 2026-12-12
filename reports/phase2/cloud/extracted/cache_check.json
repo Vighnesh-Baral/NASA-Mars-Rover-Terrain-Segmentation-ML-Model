@@ -1,0 +1,19 @@
+{
+ "cloud": {
+  "images": 15789,
+  "labels_reencoded_due_to_masks": 0,
+  "bytes": 5361127242,
+  "gb": 5.361,
+  "seconds": 196.0,
+  "limit_per_split": null
+ },
+ "local": {
+  "images": 15789,
+  "labels_reencoded_due_to_masks": 0,
+  "bytes": 5361127242,
+  "gb": 5.361,
+  "seconds": 142.9,
+  "limit_per_split": null
+ },
+ "identical": true
+}

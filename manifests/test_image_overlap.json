@@ -1,0 +1,89 @@
+{
+ "annotation_access": {
+  "test_min1": {
+   "file_size_bytes": 108664164,
+   "bytes_read_total": 105623021,
+   "bytes_read_inside_image_column": 105586607,
+   "bytes_read_inside_annotation_or_mask_columns": 0,
+   "bytes_read_per_column": {
+    "image": 105586607,
+    "label_mask": 0,
+    "rover_mask": 0,
+    "range_mask": 0
+   },
+   "footer_bytes": 36414,
+   "annotation_and_mask_column_bytes_in_file": 3040715,
+   "num_reads": 10,
+   "num_rows": 322
+  },
+  "test_min2": {
+   "file_size_bytes": 108467246,
+   "bytes_read_total": 105623084,
+   "bytes_read_inside_image_column": 105586607,
+   "bytes_read_inside_annotation_or_mask_columns": 0,
+   "bytes_read_per_column": {
+    "image": 105586607,
+    "label_mask": 0,
+    "rover_mask": 0,
+    "range_mask": 0
+   },
+   "footer_bytes": 36477,
+   "annotation_and_mask_column_bytes_in_file": 2843734,
+   "num_reads": 10,
+   "num_rows": 322
+  },
+  "test_min3": {
+   "file_size_bytes": 108159213,
+   "bytes_read_total": 105622389,
+   "bytes_read_inside_image_column": 105586607,
+   "bytes_read_inside_annotation_or_mask_columns": 0,
+   "bytes_read_per_column": {
+    "image": 105586607,
+    "label_mask": 0,
+    "rover_mask": 0,
+    "range_mask": 0
+   },
+   "footer_bytes": 35782,
+   "annotation_and_mask_column_bytes_in_file": 2536396,
+   "num_reads": 10,
+   "num_rows": 322
+  }
+ },
+ "test_images_per_split": {
+  "test_min1": 322,
+  "test_min2": 322,
+  "test_min3": 322
+ },
+ "same_image_set_across_min1_min2_min3": true,
+ "unique_test_images": 322,
+ "test_sizes": [
+  {
+   "w": 1024,
+   "h": 1024,
+   "n": 966
+  }
+ ],
+ "filename_overlap": {
+  "test_in_train_split_rows": 322,
+  "test_in_train_unlabelled_rows": 322,
+  "test_in_train_LABELLED_rows": 0,
+  "test_in_our_supervised_train_or_val": 0,
+  "unlabelled_train_rows_not_in_test": 1741
+ },
+ "pixel_identity_overlap": {
+  "test_md5_found_in_train_split": 322,
+  "test_md5_found_in_LABELLED_train_rows": 0
+ },
+ "metadata_overlap_with_our_split": {
+  "test_sol_range": [
+   130,
+   2434
+  ],
+  "test_sol_known": 322,
+  "test_sites": 36,
+  "test_images_on_train_sites": 313,
+  "test_images_on_val_sites": 9,
+  "test_images_on_train_sols": 0,
+  "test_images_on_val_sols": 0
+ }
+}

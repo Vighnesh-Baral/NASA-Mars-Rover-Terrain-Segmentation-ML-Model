@@ -1,0 +1,9 @@
+# Installed on top of the platform's preinstalled PyTorch / CUDA (do NOT reinstall torch on Kaggle/Colab:
+# the preinstalled build matches the platform's driver). Versions pinned to the local Phase 2 environment.
+segmentation-models-pytorch==0.6.0
+timm==1.0.32
+huggingface_hub>=0.24
+psutil
+pyarrow>=14
+pandas
+pillow

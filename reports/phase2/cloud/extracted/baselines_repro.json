@@ -1,0 +1,16 @@
+{
+ "all_soil (reference doc)": {
+  "cloud_mIoU": 0.092689,
+  "local_mIoU": 0.092689,
+  "cloud_px": 969557859,
+  "local_px": 969557859,
+  "identical": true
+ },
+ "all_bedrock (majority class, our addition)": {
+  "cloud_mIoU": 0.124168,
+  "local_mIoU": 0.124168,
+  "cloud_px": 969557859,
+  "local_px": 969557859,
+  "identical": true
+ }
+}

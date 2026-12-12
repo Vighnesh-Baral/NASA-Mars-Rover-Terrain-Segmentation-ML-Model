@@ -1,0 +1,60 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "vram_total_gb": 6.0,
+ "prec": "bf16",
+ "batch": 1,
+ "torch": "2.14.1+cu130",
+ "runs": [
+  {
+   "res": 512,
+   "ms_per_image": 16.2,
+   "img_per_s": 61.7,
+   "peak_vram_alloc_gb": 0.212,
+   "peak_vram_reserved_gb": 0.238,
+   "process_private_gb": 2.26,
+   "system_commit_gb": [
+    14.77,
+    17.27
+   ],
+   "pred_shape": [
+    1,
+    1024,
+    1024
+   ]
+  },
+  {
+   "res": 768,
+   "ms_per_image": 25.5,
+   "img_per_s": 39.2,
+   "peak_vram_alloc_gb": 0.314,
+   "peak_vram_reserved_gb": 0.365,
+   "process_private_gb": 2.39,
+   "system_commit_gb": [
+    14.94,
+    17.27
+   ],
+   "pred_shape": [
+    1,
+    1024,
+    1024
+   ]
+  },
+  {
+   "res": 1024,
+   "ms_per_image": 53.6,
+   "img_per_s": 18.7,
+   "peak_vram_alloc_gb": 0.457,
+   "peak_vram_reserved_gb": 0.547,
+   "process_private_gb": 2.65,
+   "system_commit_gb": [
+    15.21,
+    17.27
+   ],
+   "pred_shape": [
+    1,
+    1024,
+    1024
+   ]
+  }
+ ]
+}

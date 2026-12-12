@@ -1,0 +1,9 @@
+{
+ "parquet_random_row_ms": 30.12,
+ "decode_jpeg_png_1024_ms": 5.25,
+ "resize_to_512_ms": 2.87,
+ "file_read_decode_1024_ms": 20.49,
+ "mean_jpeg_kb": 331.54,
+ "mean_label_png_kb": 6.08,
+ "n_samples": 150
+}

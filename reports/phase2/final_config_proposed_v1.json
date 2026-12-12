@@ -1,0 +1,61 @@
+{
+ "status": "proposed - awaiting user approval (Phase 2 report section 8)",
+ "kaggle_t4_training": {
+  "model": {
+   "arch": "DeepLabV3Plus",
+   "encoder": "resnet50",
+   "encoder_weights": "imagenet",
+   "classes": 4
+  },
+  "loss": {
+   "type": "CrossEntropy",
+   "weights": "manifests/train_stats_v1.json:class_weights_doc_formula",
+   "ignore_index": 255
+  },
+  "augment": {
+   "hflip": true,
+   "brightness": 0.2
+  },
+  "data": {
+   "split_manifest": "manifests/split_v1.csv",
+   "source": "cache",
+   "resize": "downscale",
+   "res": 512
+  },
+  "normalisation": "imagenet",
+  "precision": "fp16",
+  "grad_scaler": true,
+  "channels_last": true,
+  "batch_size": 12,
+  "workers": 2,
+  "pin_memory": true,
+  "persistent_workers": true,
+  "prefetch_factor": 2,
+  "validation": {
+   "scored_at": "native_1024",
+   "upsample": "bilinear",
+   "every_epochs": 1
+  },
+  "checkpoint": "fp32 state_dict, unwrapped",
+  "to_confirm_in_phase3": [
+   "data_wait_frac < 0.05 in epoch 1 (else workers 3-4)",
+   "epoch time"
+  ],
+  "undecided": [
+   "epochs",
+   "lr_schedule",
+   "lr_for_bs12",
+   "early_stopping"
+  ]
+ },
+ "local_rtx4050_inference": {
+  "precision": "bf16",
+  "res": 512,
+  "batch_size": 1,
+  "channels_last": true,
+  "cudnn_benchmark": false,
+  "workers": "0-1",
+  "training": "not supported (Windows commit limit)"
+ },
+ "evidence": "reports/phase2/cloud/extracted/ (Kaggle Tesla T4, 2026-12-12) and reports/phase2/*.json(l)"
+}

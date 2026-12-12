@@ -1,0 +1,105 @@
+{
+ "split": "val (v1, site-grouped)",
+ "images": 1659,
+ "resolution": "native 1024x1024",
+ "results": {
+  "all_soil (reference doc)": {
+   "mIoU": 0.09268882709350511,
+   "pixel_acc": 0.37075530837402043,
+   "iou": {
+    "soil": 0.370755,
+    "bedrock": 0.0,
+    "sand": 0.0,
+    "bigrock": 0.0
+   },
+   "precision": {
+    "soil": 0.370755,
+    "bedrock": NaN,
+    "sand": NaN,
+    "bigrock": NaN
+   },
+   "recall": {
+    "soil": 1.0,
+    "bedrock": 0.0,
+    "sand": 0.0,
+    "bigrock": 0.0
+   },
+   "confusion_matrix": [
+    [
+     359468723,
+     0,
+     0,
+     0
+    ],
+    [
+     481550346,
+     0,
+     0,
+     0
+    ],
+    [
+     118549116,
+     0,
+     0,
+     0
+    ],
+    [
+     9989674,
+     0,
+     0,
+     0
+    ]
+   ],
+   "labelled_pixels": 969557859
+  },
+  "all_bedrock (majority class, our addition)": {
+   "mIoU": 0.12416751138933318,
+   "pixel_acc": 0.49667004555733274,
+   "iou": {
+    "soil": 0.0,
+    "bedrock": 0.49667,
+    "sand": 0.0,
+    "bigrock": 0.0
+   },
+   "precision": {
+    "soil": NaN,
+    "bedrock": 0.49667,
+    "sand": NaN,
+    "bigrock": NaN
+   },
+   "recall": {
+    "soil": 0.0,
+    "bedrock": 1.0,
+    "sand": 0.0,
+    "bigrock": 0.0
+   },
+   "confusion_matrix": [
+    [
+     0,
+     359468723,
+     0,
+     0
+    ],
+    [
+     0,
+     481550346,
+     0,
+     0
+    ],
+    [
+     0,
+     118549116,
+     0,
+     0
+    ],
+    [
+     0,
+     9989674,
+     0,
+     0
+    ]
+   ],
+   "labelled_pixels": 969557859
+  }
+ }
+}
