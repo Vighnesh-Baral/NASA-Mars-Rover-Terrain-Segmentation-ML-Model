@@ -1,0 +1,151 @@
+{
+ "version": "train_config_v1",
+ "status": "APPROVED 2026-12-12 (user: 'Approve defaults' - lr 2e-4, 40 epochs, no 768 comparison)",
+ "fixed": {
+  "model": {
+   "arch": "DeepLabV3Plus",
+   "encoder": "resnet50",
+   "encoder_weights": "imagenet",
+   "classes": 4,
+   "source": "Doc"
+  },
+  "loss": {
+   "type": "CrossEntropyLoss",
+   "ignore_index": 255,
+   "class_weights_from": "manifests/train_stats_v1.json:class_weights_doc_formula",
+   "class_weights": [
+    0.628794,
+    0.500999,
+    0.87933,
+    0.990877
+   ],
+   "source": "Doc formula, P2 values"
+  },
+  "augment": {
+   "hflip_p": 0.5,
+   "brightness": 0.2,
+   "source": "Doc"
+  },
+  "data": {
+   "split": "manifests/split_v1.csv",
+   "exclusions": "manifests/exclusions_v1.csv",
+   "source": "cache",
+   "resize": "downscale",
+   "res": 512,
+   "mask_resize": "nearest"
+  },
+  "normalisation": "imagenet",
+  "precision": "fp16",
+  "grad_scaler": true,
+  "batch_size": 12,
+  "drop_last": true,
+  "validation": {
+   "split": "val",
+   "images": 1659,
+   "scored_at": "native_1024",
+   "logit_upsample": "bilinear",
+   "ignore_index": 255,
+   "metrics": [
+    "mIoU",
+    "per_class_iou",
+    "pixel_acc",
+    "precision",
+    "recall",
+    "confusion_matrix"
+   ]
+  },
+  "expert_test": "not used in Phase 3"
+ },
+ "provisional": {
+  "workers": 2,
+  "channels_last": true,
+  "calibration": {
+   "runs": [
+    "cl_on",
+    "cl_off",
+    "cl_off",
+    "cl_on"
+   ],
+   "steps": 150,
+   "warmup": 10,
+   "workers": 2,
+   "switch_to_contiguous_if": "contiguous mean img/s >= 1.05 x channels_last in both pairs"
+  },
+  "worker_rule": {
+   "check_after_epochs": [
+    1,
+    2
+   ],
+   "raise_if_data_wait_frac_gt": 0.05,
+   "raise_requires_min_avail_ram_gb": 8,
+   "max_workers": 4,
+   "lower_if_min_avail_ram_gb_lt": 4,
+   "apply_at": "epoch boundary, logged"
+  }
+ },
+ "optimiser": {
+  "type": "AdamW",
+  "lr": 0.0002,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "weight_decay": 0.0001,
+  "param_groups": 1,
+  "grad_clip_max_norm": 5.0
+ },
+ "schedule": {
+  "warmup": {
+   "type": "linear",
+   "steps": 60,
+   "start_lr": 2e-06
+  },
+  "decay": {
+   "type": "cosine",
+   "final_lr": 2e-06
+  },
+  "epochs": 3,
+  "steps_per_epoch": 1177,
+  "total_steps": 47080,
+  "stepped": "per optimiser step (global step)"
+ },
+ "selection": {
+  "metric": "val_mIoU",
+  "mode": "max",
+  "tie_tolerance": 0.0001,
+  "tie_break": "earlier epoch",
+  "validate_every_epochs": 1,
+  "validate_epoch0": true
+ },
+ "early_stopping": {
+  "metric": "val_mIoU",
+  "min_delta": 0.002,
+  "patience_epochs": 8,
+  "not_before_epoch": 15
+ },
+ "checkpointing": {
+  "last": "every epoch, full state, atomic write",
+  "best": "fp32 state_dict on improvement",
+  "resume_search": [
+   "<out>/last.pt",
+   "/kaggle/input/**/last.pt"
+  ],
+  "config_hash_must_match": true
+ },
+ "failure_handling": {
+  "wall_time_guard_h": 11.0,
+  "max_consecutive_nonfinite_steps": 50,
+  "abort_on_nan_epoch_loss": true,
+  "oom": "save state at last epoch boundary, stop; no automatic batch change",
+  "hang_watchdog_min": 10,
+  "nvidia_smi_sample_s": 60
+ },
+ "seed": 0,
+ "cudnn_benchmark": true,
+ "outputs": "/kaggle/working/phase3_run/ (run.log, history.jsonl, calibration.jsonl, config.json, env.json, best.pt, last.pt)",
+ "run": {
+  "max_steps_per_epoch": 100,
+  "val_limit": 200,
+  "mode": "quick (not a training result)"
+ }
+}

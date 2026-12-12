@@ -1,0 +1,8 @@
+[10:09:49] config dfd51e9d6ac95e46 | train 14130 imgs, 100 steps/epoch x 3 = 300 steps | val 200 | bs 12 | lr 0.0002 | fp16 True | channels_last True | workers 2
+[10:09:55] epoch 0 (untrained) val mIoU 0.0031
+[10:10:58] epoch 1/3 loss 0.5977 | val mIoU 0.6401 (best 0.6401 @ 1) IoU {'soil': 0.888237, 'bedrock': 0.838993, 'sand': 0.700646, 'bigrock': 0.132455} | 20.54 img/s wait 0.004 | VRAM 4.98 GB | RAM min 27.44 GB | skipped 2 clipped 26 | 1.0 min
+[10:11:13] RESUMED from /kaggle/working/phase3_run_quick/last.pt: epoch 1 done, global step 100, best mIoU 0.6401 @ epoch 1
+[10:11:13] config dfd51e9d6ac95e46 | train 14130 imgs, 100 steps/epoch x 3 = 300 steps | val 200 | bs 12 | lr 0.0002 | fp16 True | channels_last True | workers 2
+[10:12:19] epoch 2/3 loss 0.3306 | val mIoU 0.6618 (best 0.6618 @ 2) IoU {'soil': 0.810308, 'bedrock': 0.877995, 'sand': 0.730872, 'bigrock': 0.228062} | 20.37 img/s wait 0.004 | VRAM 5.166 GB | RAM min 26.838 GB | skipped 0 clipped 9 | 1.1 min
+[10:13:01] epoch 3/3 loss 0.2176 | val mIoU 0.7217 (best 0.7217 @ 3) IoU {'soil': 0.889049, 'bedrock': 0.941635, 'sand': 0.78733, 'bigrock': 0.268596} | 31.75 img/s wait 0.006 | VRAM 4.682 GB | RAM min 26.735 GB | skipped 0 clipped 3 | 0.7 min
+[10:13:01] DONE status=completed epochs=3 best mIoU 0.7217 @ epoch 3

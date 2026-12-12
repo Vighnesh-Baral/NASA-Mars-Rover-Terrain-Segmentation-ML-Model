@@ -1,0 +1,17 @@
+{
+ "epochs_in_history": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "kill_landed_mid_epoch_2": true,
+ "epochs_are_0_to_3_once": true,
+ "two_sessions": true,
+ "second_session_resumed_after_epoch_1": true,
+ "global_step_continuous": true,
+ "lr_matches_schedule": true,
+ "best_pt_loads_on_cpu": true,
+ "best_epoch": 3,
+ "passed": true
+}

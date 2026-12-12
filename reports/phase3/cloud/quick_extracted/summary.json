@@ -1,0 +1,21 @@
+{
+ "status": "completed",
+ "config_hash": "dfd51e9d6ac95e46",
+ "steps_per_epoch": 100,
+ "epochs": 3,
+ "total_steps": 300,
+ "train_images": 14130,
+ "val_images": 200,
+ "channels_last": true,
+ "device": "cuda",
+ "amp_fp16": true,
+ "updated": "2026-12-12 10:13:01",
+ "epochs_done": 3,
+ "best_epoch": 3,
+ "best_mIoU": 0.7216524567502602,
+ "workers": 2,
+ "last_epoch_s": 41.8,
+ "global_step": 300,
+ "worker_changes": [],
+ "wall_s": 108.7
+}

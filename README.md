@@ -11,7 +11,7 @@ leakage-resistant evaluation and decisions that are measured rather than assumed
 |---|---|---|
 | 1. Dataset audit | Complete | [`reports/PHASE1_DATASET_AUDIT.md`](reports/PHASE1_DATASET_AUDIT.md) |
 | 2. Data pipeline, hardware benchmark, normalisation pilot | Complete | [`reports/PHASE2_REPORT.md`](reports/PHASE2_REPORT.md) |
-| 3. Training | Plan approved; code implemented and tested. Full training run pending. | [`reports/PHASE3_TRAINING_PLAN.md`](reports/PHASE3_TRAINING_PLAN.md) |
+| 3. Training | Plan approved; code tested locally and in a Kaggle T4 quick test (calibration, short epochs, kill-and-resume all passed). Full 40-epoch run approved; not yet started. | [`reports/PHASE3_TRAINING_PLAN.md`](reports/PHASE3_TRAINING_PLAN.md) |
 | 4. Final evaluation on the expert test sets | Not started | — |
 
 > **No trained-model results yet.** The numbers below are baselines and a short pilot used to make pipeline

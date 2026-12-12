@@ -1,0 +1,8 @@
+{"t": 1.0, "epoch": 0, "index": "0", "utilization.gpu": "11", "memory.used": "263", "temperature.gpu": "72", "clocks.sm": "600", "power.draw": "32.82", "clocks_event_reasons": "0x0000000000000000"}
+{"t": 1.0, "epoch": 0, "index": "1", "utilization.gpu": "0", "memory.used": "3", "temperature.gpu": "40", "clocks.sm": "300", "power.draw": "12.50", "clocks_event_reasons": "0x0000000000000001"}
+{"t": 61.1, "epoch": 1, "index": "0", "utilization.gpu": "100", "memory.used": "4961", "temperature.gpu": "76", "clocks.sm": "870", "power.draw": "70.71", "clocks_event_reasons": "0x0000000000000004"}
+{"t": 61.1, "epoch": 1, "index": "1", "utilization.gpu": "0", "memory.used": "3", "temperature.gpu": "37", "clocks.sm": "300", "power.draw": "9.54", "clocks_event_reasons": "0x0000000000000001"}
+{"t": 1.3, "epoch": 2, "index": "0", "utilization.gpu": "21", "memory.used": "437", "temperature.gpu": "71", "clocks.sm": "630", "power.draw": "32.64", "clocks_event_reasons": "0x0000000000000000"}
+{"t": 1.3, "epoch": 2, "index": "1", "utilization.gpu": "0", "memory.used": "3", "temperature.gpu": "37", "clocks.sm": "300", "power.draw": "13.09", "clocks_event_reasons": "0x0000000000000001"}
+{"t": 61.4, "epoch": 2, "index": "0", "utilization.gpu": "100", "memory.used": "1005", "temperature.gpu": "77", "clocks.sm": "1365", "power.draw": "67.83", "clocks_event_reasons": "0x0000000000000004"}
+{"t": 61.4, "epoch": 2, "index": "1", "utilization.gpu": "0", "memory.used": "3", "temperature.gpu": "35", "clocks.sm": "300", "power.draw": "9.44", "clocks_event_reasons": "0x0000000000000001"}

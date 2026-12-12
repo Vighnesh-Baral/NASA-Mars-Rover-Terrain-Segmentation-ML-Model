@@ -63,3 +63,18 @@ Always `source scripts/env.sh` first. Keep everything on F:; C: is nearly full.
 - The Kaggle T4 full run was analysed; results are in `reports/phase2/cloud/` (zip kept, extracted copy alongside).
 - The final report is `reports/PHASE2_REPORT.md` §6–11. The proposed config is `reports/phase2/final_config_proposed_v1.json`.
 - Waiting on: user approval of the §8 configuration, then the Phase 3 design. No training started.
+
+## Update 2026-12-12 evening: next step is the Phase 3 full run
+**State:**
+- The Phase 3 quick test on a Kaggle T4 is verified (`reports/PHASE3_TRAINING_PLAN.md` §11, with the reconciliation in §11.8).
+- The full 40-epoch run is **approved by the user** and is planned for the morning of 2026-12-13.
+- No code or config changes are needed.
+
+**Tomorrow:**
+1. In Kaggle, use the same notebook (`phase3_train.ipynb`) with the `mars_seg_cloud_v2` dataset as input; GPU T4 x2, Internet On.
+2. Set `QUICK = False`. Do not attach the quick run's output as an input.
+3. Save Version → Save & Run All (Commit). Expect about 5.5–8.4 h; the 11 h time guard applies.
+4. Download `phase3_run_results.zip` from the version's Output tab → `reports/phase3/cloud/`.
+5. Claude then verifies the zip, runs the local bf16 cross-check of `best.pt` on the RTX 4050, and reports. It stops before any expert-test evaluation.
+
+**If the run stops early** (time guard or interruption): attach that version's Output as an input and Save & Run All again; it resumes from `last.pt`.

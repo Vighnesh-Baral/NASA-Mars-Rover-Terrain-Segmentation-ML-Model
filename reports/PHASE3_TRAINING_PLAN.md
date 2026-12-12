@@ -157,3 +157,106 @@ and the resume evidence are in `reports/phase3/local_tests/`.
 - **To watch in the quick and full runs:** in the tiny CPU test, gradient clipping triggered on every step, because the
   ResNet-18 test model was randomly initialised. With the pretrained ResNet-50 this should be rare. `clipped_steps` is
   logged every epoch; if it is high in the real run, I will report it rather than change the threshold silently.
+
+---
+## 11. Kaggle quick-test results (2026-12-12, Tesla T4) [Observed]
+**Source:** `reports/phase3/cloud/phase3_run_quick_results.zip`
+- SHA-256 `40f915dd…2fdce845`; CRC OK; 22 files; `run_mode.txt` = `quick`. Extracted to `reports/phase3/cloud/quick_extracted/`.
+- Every value below was read from the JSON/JSONL files and cross-checked against `train.log` and `run.log`.
+- **These are not training results:** 3 epochs × 100 steps, validation on the first 200 of the 1,659 images.
+
+### 11.1 Environment and reproducibility
+| Check | Result |
+|---|---|
+| Hardware and software | Tesla T4 (cc 7.5, 14.56 GB, 70 W cap); 4 vCPU, 31.35 GB RAM; torch 2.11.0+cu130, cuDNN 9.27, smp 0.6.0. GPU 1 idle throughout (single-GPU, as designed). |
+| Bundle integrity | 21/21 SHA-256 match (bundle v2) |
+| Data and cache | 13/13 shard sizes identical; cache 15,789 images / 5,361,127,242 bytes, identical to local |
+| Config | `config.json` = `config_effective.json` = the approved config, except the 5 quick overrides (epochs 3, warm-up 60, 100 steps/epoch, 200 validation images, mode label). Hash `dfd51e9d6ac95e46` in both sessions. |
+| Run time | 10:03 → 10:13 (about 10 min): cache 3.6 min, calibration 2.6 min, training + resume test 3.3 min |
+| Errors | None. No timeout, OOM, crash, non-finite abort or DataLoader failure. |
+
+### 11.2 Channels-last calibration (real data, fp16, batch 12, 2 workers; 30 timed steps in quick mode)
+| Order | Channels-last | img/s | Data wait | Peak VRAM |
+|---|---|---|---|---|
+| 1 | on | 36.65 | 0.001 | 4.61 GB |
+| 2 | off | 33.64 | 0.001 | 4.69 GB |
+| 3 | off | 32.80 | 0.001 | 4.69 GB |
+| 4 | on | 32.95 | 0.001 | 4.83 GB |
+
+- Contiguous / channels-last ratio: 0.918 for pair 1 and 0.995 for pair 2.
+- The approved rule (switch only if contiguous is ≥ 1.05× in both pairs) **keeps channels-last**.
+- **Interpretation:** pair 2 shows no difference. Pair 1's gap is probably the first run's cooler GPU. So channels-last is **not measurably faster, and not slower**. The full run repeats this with 150 steps.
+- **The first end-to-end measurement with 2 workers:** data wait **0.1 %**. 2 workers are enough, which confirms the Phase 2 expectation.
+
+### 11.3 Training epochs
+| Epoch | Session | img/s | Data wait | Peak VRAM (reserved) | Min RAM avail. | Skipped / clipped steps (of 100) | Train loss | Val mIoU (200 imgs) |
+|---|---|---|---|---|---|---|---|---|
+| 0 (untrained) | 1 | — | — | — | — | — | — | 0.0031 |
+| 1 | 1 | 20.54 | 0.4 % | 4.98 GB | 27.44 GB | 2 / 26 | 0.598 | 0.6401 |
+| 2 | 2 (resumed) | 20.37 | 0.4 % | 5.17 GB | 26.84 GB | 0 / 9 | 0.331 | 0.6618 |
+| 3 | 2 | 31.75 | 0.6 % | 4.68 GB | 26.74 GB | 0 / 3 | 0.218 | 0.7217 |
+
+- Per-class IoU at epoch 3 (200 images): soil 0.889, bedrock 0.942, sand 0.787, big rock 0.269.
+- Learning rate at the end of epoch 3: 2.008e-6, which equals the cosine floor of 2e-6.
+- GradScaler settled at 16,384 after 2 overflow skips at the very start. That is normal scale-finding.
+
+### 11.4 Checkpoint recovery (real GPU): **passed**
+- The process was killed 10 s into epoch 2. `last.pt` still held epoch 1 (global step 100).
+- The relaunch logged `RESUMED … epoch 1 done, global step 100, best mIoU 0.6401 @ epoch 1`, then completed epochs 2–3.
+- `resume_test.json`: epochs [0,1,2,3] each once; 2 sessions; global step continuous (100/200/300); every epoch-end learning rate equals the schedule; `best.pt` (epoch 3, 107 MB, fp32) loads on the CPU from its stored architecture.
+- **Not yet done:** loading this `best.pt` locally on the RTX 4050. Commit headroom was 1.1 GB, and inference needs about 2.7 GB. The planned local cross-check (§8 step 5) happens after the full run.
+
+### 11.5 Findings and assessment
+1. **Throughput, epochs 1–2 (20.4–20.5 img/s) vs epoch 3 (31.75 img/s); not a data problem** (data wait < 1 %).
+   - Epochs 1 and 2 were each the *first epoch of a process*; epoch 3 was the second epoch of session 2. That pattern points to per-process warm-up: cuDNN autotuning (`cudnn.benchmark`) and lazy CUDA module loading. Over a 1,177-step epoch this costs about 20 s, not 35 %.
+   - Contributing factor, also measured: `nvidia-smi` reported clock reason `0x4` (software power cap) with the GPU at its 70 W limit. SM clocks were 630–1,365 MHz against a 1,590 MHz maximum, at 76–77 °C.
+   - Epoch 3 (31.75 img/s) matches the Phase 2 GPU-only rate (30–32 img/s). The full run's per-epoch log will separate the two causes. **No change needed.**
+2. **Gradient clipping fell from 26 % to 9 % to 3 % of steps.**
+   - The quick schedule reaches the peak learning rate after only 60 steps; the full run's 500-step warm-up should clip less.
+   - Monitored, threshold unchanged. **I will report it if more than 10 % of steps are clipped after epoch 2 of the full run.**
+3. **Memory:** VRAM 4.7–5.2 GB of 14.5 GB. Available RAM 26.7–27.4 GB of 31.4 GB, drifting about −0.1 to −0.6 GB per epoch over these 3 epochs.
+   - Process-tree RSS (5.4 → 6.6 GB) double-counts memory shared with forked workers, so available RAM is the reliable measure.
+   - If the drift continued linearly, about 4–20 GB would be used over 40 epochs. That still stays above the 4 GB worker-reduction threshold. **To watch in the full run**, not a blocker.
+4. **Worker rule:** data wait 0.4–0.6 %, well under 5 %, so no change. **2 workers are confirmed sufficient.**
+5. **Cosmetic:** `env.json` again reports `colab: true` on Kaggle. No effect on paths or behaviour.
+
+### 11.6 Full-run time budget (from the measured epochs)
+| Scenario | Per epoch (train + full validation) | 40 epochs |
+|---|---|---|
+| Fast (31.75 img/s, epoch-3 rate) | 7.8–8.1 min | 5.2–5.4 h |
+| Slow (20.4 img/s throughout) | 11.9–12.3 min | 8.0–8.2 h |
+
+Setup: about 4 min (environment, download, cache; measured) plus about 6 min of calibration at 150 steps (estimated).
+**The total, about 5.5–8.4 h, fits inside the 11 h time guard and the 12 h Kaggle limit.** If the run is slower, the
+time guard stops it cleanly and it can be resumed in a second session.
+
+### 11.7 Changes needed before the full run
+- **Code or configuration:** none. All safeguards behaved as designed on the real GPU.
+- **Procedure for the full run:**
+  1. Set `QUICK = False`. The notebook defaults to `True`.
+  2. Run with **Save Version → Save & Run All (Commit)**.
+  3. **Do not attach the quick run's output as an input.** Its `last.pt` has a different config hash, so `train.py` would refuse to resume and stop (exit 8) rather than mix the runs.
+  4. Afterwards, download `phase3_run_results.zip` from the version's Output tab (it contains `best.pt`; `last.pt` stays in the output for resuming).
+
+### 11.8 Reconciliation with the notebook figures (2026-12-12)
+**Discrepancy:** the Kaggle notebook output you saw showed validation mIoU 0.5889 / 0.6388 / 0.7349 for epochs 1–3. The archive gives 0.6401 / 0.6618 / 0.7217.
+
+**Evidence from the archive:**
+- **One runner execution:** a single start at 10:03:01 (Kaggle clock); every stage ran once with no "already done" skips. `run.log` is append-only, so any earlier run in the same folder would appear in it.
+- **Two `train.py` processes, both by design:** the original, and the relaunch after the deliberate kill. Both use config hash `dfd51e9d6ac95e46`.
+  - Epoch 1 was validated once (10:10:58) before the kill; epoch 2 was interrupted before validation.
+  - So no alternative epoch-1 or epoch-2 score can exist within this execution.
+- **All six sources agree** on 0.6401 / 0.6618 / 0.7217: `history.jsonl`, `train.log`, `summary.json`, `decisions.json`, `resume_test.json` (best epoch 3), and the metadata inside `best.pt` (epoch 3, mIoU 0.72165, hash `dfd51e9d…`).
+- **0.5889, 0.6388 and 0.7349 appear in none of the archive's files**, even truncated to 3 decimals.
+
+**Conclusion:**
+- The notebook figures come from a **separate execution**: an earlier interactive run in a session whose `/kaggle/working` was later reset, or a *Save Version* run, which executes the notebook again from scratch in its own environment (with `QUICK = True` by default).
+- Matching timestamps would show which: this archive's epoch lines are at 10:10:58, 10:12:19 and 10:13:01.
+- **The verified quick test is the one in the archive** (`phase3_run_quick_results.zip`, SHA-256 `40f915dd…`). §11.1–11.7 are based only on it.
+
+**Why two executions differ:**
+- The two runs used the same seed and data order, but GPU training here is not bit-deterministic: `cudnn.benchmark` autotuning and atomic operations in backward passes.
+- After only 100–300 steps, scored on 200 validation images, differences of a few hundredths are expected. Both runs show the same trend (about 0.6 → 0.65 → 0.72–0.73).
+- This is not a defect, and it does not affect the full run. The full run validates on all 1,659 images every epoch and selects by that.
+
+**Configuration unchanged; nothing started.**
