@@ -1,0 +1,66 @@
+{
+ "method": "mahalanobis_l3_with_edits",
+ "signal": "feature_l3",
+ "threshold": 2076.881103515625,
+ "threshold_rule": "99.0th percentile of validation scores",
+ "block_threshold": 2837.693115234375,
+ "block_rule": "99.9th percentile of validation scores",
+ "decision": "score <= threshold: ok; threshold < score <= block: caution (results shown with a warning); score > block: out of scope (results hidden unless the user overrides)",
+ "fitted_on": "split v1 training images (14,130) + 12,000 in-scope edits of 4,000 of them (random wide/tall crops, contrast 0.7-1.5)",
+ "calibrated_on": "split v1 validation images (1,659)",
+ "checkpoint_sha256": "41b559b2327c6f32dedbd8ba976b468b71afc6636a206022c8f74022c3fbcb37",
+ "file_sha256": "4ed4d2d9ea64af957e283abc447dc5c08ee522bbc3f4852fd37e574da59853d4",
+ "file_mb": 3.74,
+ "metrics": {
+  "signal": "feature_l3",
+  "threshold": 2076.881103515625,
+  "block_threshold": 2837.693115234375,
+  "val_flag_rate": 0.010247136829415311,
+  "val_block_rate": 0.0012055455093429777,
+  "train_flag_rate": 0.0031847133757961785,
+  "variants_flag_rate": {
+   "bright0.7": 0.006666666666666667,
+   "bright1.3": 0.006666666666666667,
+   "contrast1.4": 0.006666666666666667,
+   "crop1024x640": 0.05333333333333334,
+   "crop640x1024": 0.016666666666666666,
+   "jpeg40": 0.01,
+   "resize512": 0.006666666666666667,
+   "rot180": 0.03333333333333333,
+   "upscale2048": 0.006666666666666667
+  },
+  "variants_block_rate": {
+   "bright0.7": 0.0,
+   "bright1.3": 0.0033333333333333335,
+   "contrast1.4": 0.0033333333333333335,
+   "crop1024x640": 0.01,
+   "crop640x1024": 0.0033333333333333335,
+   "jpeg40": 0.0033333333333333335,
+   "resize512": 0.0,
+   "rot180": 0.006666666666666667,
+   "upscale2048": 0.0
+  },
+  "ood_imagenette_detected": 0.9987261146496815,
+  "ood_imagenette_blocked": 0.9798726114649682,
+  "ood_imagenette_auroc": 0.9998706918065138,
+  "ood_imagenette_missed": [
+   "imagenette\\imagenette2-320\\val\\n01440764\\n01440764_2221.JPEG",
+   "imagenette\\imagenette2-320\\val\\n01440764\\n01440764_27422.JPEG",
+   "imagenette\\imagenette2-320\\val\\n03000684\\n03000684_36420.JPEG",
+   "imagenette\\imagenette2-320\\val\\n03000684\\n03000684_5230.JPEG",
+   "imagenette\\imagenette2-320\\val\\n03000684\\n03000684_8831.JPEG"
+  ],
+  "ood_local_detected": 1.0,
+  "ood_local_blocked": 1.0,
+  "ood_local_auroc": 1.0,
+  "ood_local_missed": [],
+  "ood_imagenette_heldout_detected": 0.9993333333333333,
+  "ood_imagenette_heldout_blocked": 0.9873333333333333,
+  "ood_imagenette_heldout_auroc": 0.9999079766927869,
+  "ood_imagenette_heldout_missed": [
+   "imagenette\\imagenette2-320\\train\\n01440764\\n01440764_7173.JPEG",
+   "imagenette\\imagenette2-320\\train\\n03000684\\n03000684_4249.JPEG"
+  ]
+ },
+ "expert_test_sets_used": false
+}
