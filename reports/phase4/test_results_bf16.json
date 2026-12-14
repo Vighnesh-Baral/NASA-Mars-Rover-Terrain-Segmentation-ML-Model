@@ -1,0 +1,373 @@
+{
+ "prec": "bf16",
+ "model": {
+  "epoch": 36,
+  "val_mIoU_recorded": 0.8275594371334047,
+  "config_hash": "247db3f3ffb2ffcb",
+  "strict_load": "<All keys matched successfully>",
+  "norm": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "note": "encoder default; grey replicated to 3 channels"
+  },
+  "arch": {
+   "arch": "DeepLabV3Plus",
+   "encoder": "resnet50",
+   "encoder_weights": "imagenet",
+   "classes": 4,
+   "source": "Doc"
+  }
+ },
+ "protocol": "Phase 4: final evaluation of the Phase 3 model on the expert test sets, plus the local validation cross-check.\n\nMethod [Doc]: IoU per class, mean IoU and pixel accuracy on test_min3 and test_min1, with the confusion matrix,\nagainst an \"everything is soil\" baseline. Unlabelled pixels (255) and the rover / range masks are excluded.\nProtocol [P2]: identical to the training-time validation - the full grey frame is resized to 512x512 (bilinear),\nImageNet-normalised with grey replicated to 3 channels, and the logits are upsampled bilinearly to the native\n1024x1024 label grid; metrics come from one confusion matrix accumulated over the whole set.\nLocal inference [P2 s8.2]: RTX 4050, batch 1, bf16 autocast, inference_mode, channels-last, cudnn.benchmark off.",
+ "sets": {
+  "test_min3": {
+   "images": 322,
+   "image_sizes": [
+    "(1024, 1024)"
+   ],
+   "raw_label_values": [
+    0,
+    1,
+    2,
+    3,
+    255
+   ],
+   "labelled_px_masked_by_rover": 0,
+   "labelled_px_masked_by_range": 0,
+   "model": {
+    "mIoU": 0.8251318011217528,
+    "pixel_acc": 0.9864594892777893,
+    "iou": {
+     "soil": 0.987655,
+     "bedrock": 0.944468,
+     "sand": 0.974198,
+     "bigrock": 0.394205
+    },
+    "precision": {
+     "soil": 0.993774,
+     "bedrock": 0.961306,
+     "sand": 0.998055,
+     "bigrock": 0.396473
+    },
+    "recall": {
+     "soil": 0.993805,
+     "bedrock": 0.981792,
+     "sand": 0.976051,
+     "bigrock": 0.985701
+    },
+    "confusion_matrix": [
+     [
+      59696877,
+      330315,
+      41727,
+      100
+     ],
+     [
+      345185,
+      25716021,
+      16552,
+      115181
+     ],
+     [
+      27702,
+      704787,
+      29906113,
+      1303
+     ],
+     [
+      1111,
+      0,
+      0,
+      76587
+     ]
+    ],
+    "labelled_pixels": 116979561
+   },
+   "all_soil": {
+    "mIoU": 0.1283750308312407,
+    "pixel_acc": 0.5135001233249628,
+    "iou": {
+     "soil": 0.5135,
+     "bedrock": 0.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "precision": {
+     "soil": 0.5135,
+     "bedrock": NaN,
+     "sand": NaN,
+     "bigrock": NaN
+    },
+    "recall": {
+     "soil": 1.0,
+     "bedrock": 0.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "confusion_matrix": [
+     [
+      60069019,
+      0,
+      0,
+      0
+     ],
+     [
+      26192939,
+      0,
+      0,
+      0
+     ],
+     [
+      30639905,
+      0,
+      0,
+      0
+     ],
+     [
+      77698,
+      0,
+      0,
+      0
+     ]
+    ],
+    "labelled_pixels": 116979561
+   },
+   "all_bedrock": {
+    "mIoU": 0.05597759723170785,
+    "pixel_acc": 0.2239103889268314,
+    "iou": {
+     "soil": 0.0,
+     "bedrock": 0.22391,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "precision": {
+     "soil": NaN,
+     "bedrock": 0.22391,
+     "sand": NaN,
+     "bigrock": NaN
+    },
+    "recall": {
+     "soil": 0.0,
+     "bedrock": 1.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "confusion_matrix": [
+     [
+      0,
+      60069019,
+      0,
+      0
+     ],
+     [
+      0,
+      26192939,
+      0,
+      0
+     ],
+     [
+      0,
+      30639905,
+      0,
+      0
+     ],
+     [
+      0,
+      77698,
+      0,
+      0
+     ]
+    ],
+    "labelled_pixels": 116979561
+   },
+   "images_without_labelled_pixels": 35,
+   "images_containing_class": {
+    "soil": 150,
+    "bedrock": 142,
+    "sand": 110,
+    "bigrock": 5
+   }
+  },
+  "test_min1": {
+   "images": 322,
+   "image_sizes": [
+    "(1024, 1024)"
+   ],
+   "raw_label_values": [
+    0,
+    1,
+    2,
+    3,
+    255
+   ],
+   "labelled_px_masked_by_rover": 0,
+   "labelled_px_masked_by_range": 0,
+   "model": {
+    "mIoU": 0.6838985186370132,
+    "pixel_acc": 0.9299631700295581,
+    "iou": {
+     "soil": 0.922046,
+     "bedrock": 0.817109,
+     "sand": 0.867381,
+     "bigrock": 0.129059
+    },
+    "precision": {
+     "soil": 0.974737,
+     "bedrock": 0.859828,
+     "sand": 0.974904,
+     "bigrock": 0.145958
+    },
+    "recall": {
+     "soil": 0.944619,
+     "bedrock": 0.942681,
+     "sand": 0.88719,
+     "bigrock": 0.527113
+    },
+    "confusion_matrix": [
+     [
+      84161947,
+      4388451,
+      520078,
+      25673
+     ],
+     [
+      1885184,
+      56575920,
+      478520,
+      1076329
+     ],
+     [
+      230355,
+      4743706,
+      39723377,
+      76914
+     ],
+     [
+      65745,
+      91033,
+      23975,
+      201480
+     ]
+    ],
+    "labelled_pixels": 194268687
+   },
+   "all_soil": {
+    "mIoU": 0.11465582845062416,
+    "pixel_acc": 0.45862331380249666,
+    "iou": {
+     "soil": 0.458623,
+     "bedrock": 0.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "precision": {
+     "soil": 0.458623,
+     "bedrock": NaN,
+     "sand": NaN,
+     "bigrock": NaN
+    },
+    "recall": {
+     "soil": 1.0,
+     "bedrock": 0.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "confusion_matrix": [
+     [
+      89096149,
+      0,
+      0,
+      0
+     ],
+     [
+      60015953,
+      0,
+      0,
+      0
+     ],
+     [
+      44774352,
+      0,
+      0,
+      0
+     ],
+     [
+      382233,
+      0,
+      0,
+      0
+     ]
+    ],
+    "labelled_pixels": 194268687
+   },
+   "all_bedrock": {
+    "mIoU": 0.07723317886016288,
+    "pixel_acc": 0.30893271544065154,
+    "iou": {
+     "soil": 0.0,
+     "bedrock": 0.308933,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "precision": {
+     "soil": NaN,
+     "bedrock": 0.308933,
+     "sand": NaN,
+     "bigrock": NaN
+    },
+    "recall": {
+     "soil": 0.0,
+     "bedrock": 1.0,
+     "sand": 0.0,
+     "bigrock": 0.0
+    },
+    "confusion_matrix": [
+     [
+      0,
+      89096149,
+      0,
+      0
+     ],
+     [
+      0,
+      60015953,
+      0,
+      0
+     ],
+     [
+      0,
+      44774352,
+      0,
+      0
+     ],
+     [
+      0,
+      382233,
+      0,
+      0
+     ]
+    ],
+    "labelled_pixels": 194268687
+   },
+   "images_without_labelled_pixels": 0,
+   "images_containing_class": {
+    "soil": 233,
+    "bedrock": 205,
+    "sand": 170,
+    "bigrock": 53
+   }
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "torch": "2.14.1+cu130",
+ "seconds": 47.4
+}

@@ -1,0 +1,282 @@
+{
+ "test_min3": {
+  "images_with_sand": 110,
+  "sand_px": 30639905,
+  "missed_px": 733792,
+  "missed_share_by_predicted_class": {
+   "soil": 0.0378,
+   "bedrock": 0.9605,
+   "bigrock": 0.0018
+  },
+  "false_sand_px": 58279,
+  "images_holding_half_of_missed_sand": 8,
+  "images_with_any_missed_sand_over_10pct": 33,
+  "per_image_sand_recall_median": 0.996,
+  "heavy_vs_rest": {
+   "img_mean": [
+    51.929,
+    55.398
+   ],
+   "img_std": [
+    24.952,
+    23.071
+   ],
+   "sand_px": [
+    57919.125,
+    295848.549
+   ],
+   "sand_row_centroid": [
+    0.627,
+    0.508
+   ],
+   "sol": [
+    1296.0,
+    1384.167
+   ]
+  },
+  "missed_vs_found_row_centroid_px_weighted": [
+   0.551,
+   0.494
+  ],
+  "worst_images": [
+   {
+    "img_path": "NLB_527820942EDR_F0580000NCAM00654M1.JPG",
+    "sol": 1468,
+    "site": "058",
+    "sand_px": 121816,
+    "sand_missed_px": 101073,
+    "sand_recall": 0.1703,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 101073,
+    "missed_as_bigrock": 0,
+    "img_mean": 52.9714
+   },
+   {
+    "img_path": "NLB_493996945EDR_F0491876NCAM00353M1.JPG",
+    "sol": 1087,
+    "site": "049",
+    "sand_px": 70189,
+    "sand_missed_px": 70189,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 70189,
+    "missed_as_bigrock": 0,
+    "img_mean": 48.2376
+   },
+   {
+    "img_path": "NLB_504390796EDR_F0520004NCAM00354M1.JPG",
+    "sol": 1204,
+    "site": "052",
+    "sand_px": 59539,
+    "sand_missed_px": 58461,
+    "sand_recall": 0.0181,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 58461,
+    "missed_as_bigrock": 0,
+    "img_mean": 54.7852
+   },
+   {
+    "img_path": "NLB_505898372EDR_F0521162NCAM12753M1.JPG",
+    "sol": 1221,
+    "site": "052",
+    "sand_px": 99803,
+    "sand_missed_px": 46623,
+    "sand_recall": 0.5328,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 46623,
+    "missed_as_bigrock": 0,
+    "img_mean": 24.3878
+   },
+   {
+    "img_path": "NLB_493997895EDR_F0491876NCAM00354M1.JPG",
+    "sol": 1087,
+    "site": "049",
+    "sand_px": 37771,
+    "sand_missed_px": 37771,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 37771,
+    "missed_as_bigrock": 0,
+    "img_mean": 70.7941
+   },
+   {
+    "img_path": "NLB_520359057EDR_F0550940NCAM00654M1.JPG",
+    "sol": 1384,
+    "site": "055",
+    "sand_px": 28153,
+    "sand_missed_px": 28153,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 28153,
+    "missed_as_bigrock": 0,
+    "img_mean": 56.6248
+   },
+   {
+    "img_path": "NLB_548057490EDR_F0630724NCAM00385M1.JPG",
+    "sol": 1696,
+    "site": "063",
+    "sand_px": 23182,
+    "sand_missed_px": 23182,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 23182,
+    "missed_as_bigrock": 0,
+    "img_mean": 67.2102
+   },
+   {
+    "img_path": "NLB_505898310EDR_F0521162NCAM12753M1.JPG",
+    "sol": 1221,
+    "site": "052",
+    "sand_px": 22900,
+    "sand_missed_px": 22900,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 22900,
+    "missed_as_bigrock": 0,
+    "img_mean": 40.421
+   }
+  ]
+ },
+ "test_min1": {
+  "images_with_sand": 170,
+  "sand_px": 44774352,
+  "missed_px": 5050975,
+  "missed_share_by_predicted_class": {
+   "soil": 0.0456,
+   "bedrock": 0.9392,
+   "bigrock": 0.0152
+  },
+  "false_sand_px": 1022573,
+  "images_holding_half_of_missed_sand": 18,
+  "images_with_any_missed_sand_over_10pct": 101,
+  "per_image_sand_recall_median": 0.6643,
+  "heavy_vs_rest": {
+   "img_mean": [
+    55.047,
+    56.406
+   ],
+   "img_std": [
+    25.19,
+    23.154
+   ],
+   "sand_px": [
+    210497.722,
+    269640.743
+   ],
+   "sand_row_centroid": [
+    0.511,
+    0.492
+   ],
+   "sol": [
+    1335.056,
+    1382.007
+   ]
+  },
+  "missed_vs_found_row_centroid_px_weighted": [
+   0.534,
+   0.498
+  ],
+  "worst_images": [
+   {
+    "img_path": "NLB_527821074EDR_F0580000NCAM07753M1.JPG",
+    "sol": 1468,
+    "site": "058",
+    "sand_px": 464605,
+    "sand_missed_px": 464605,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 464605,
+    "missed_as_bigrock": 0,
+    "img_mean": 43.9189
+   },
+   {
+    "img_path": "NLB_527820942EDR_F0580000NCAM00654M1.JPG",
+    "sol": 1468,
+    "site": "058",
+    "sand_px": 295198,
+    "sand_missed_px": 273738,
+    "sand_recall": 0.0727,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 273738,
+    "missed_as_bigrock": 0,
+    "img_mean": 52.9714
+   },
+   {
+    "img_path": "NLB_493997895EDR_F0491876NCAM00354M1.JPG",
+    "sol": 1087,
+    "site": "049",
+    "sand_px": 205536,
+    "sand_missed_px": 205478,
+    "sand_recall": 0.0003,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 205478,
+    "missed_as_bigrock": 0,
+    "img_mean": 70.7941
+   },
+   {
+    "img_path": "NLB_525149367EDR_F0570774NCAM00654M1.JPG",
+    "sol": 1438,
+    "site": "057",
+    "sand_px": 161000,
+    "sand_missed_px": 153898,
+    "sand_recall": 0.0441,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 153898,
+    "missed_as_bigrock": 0,
+    "img_mean": 61.5743
+   },
+   {
+    "img_path": "NLB_504390796EDR_F0520004NCAM00354M1.JPG",
+    "sol": 1204,
+    "site": "052",
+    "sand_px": 143152,
+    "sand_missed_px": 141804,
+    "sand_recall": 0.0094,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 141804,
+    "missed_as_bigrock": 0,
+    "img_mean": 54.7852
+   },
+   {
+    "img_path": "NLB_525149424EDR_F0570774NCAM00654M1.JPG",
+    "sol": 1438,
+    "site": "057",
+    "sand_px": 138480,
+    "sand_missed_px": 138480,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 138480,
+    "missed_as_bigrock": 0,
+    "img_mean": 63.7581
+   },
+   {
+    "img_path": "NLB_493996945EDR_F0491876NCAM00353M1.JPG",
+    "sol": 1087,
+    "site": "049",
+    "sand_px": 133544,
+    "sand_missed_px": 133544,
+    "sand_recall": 0.0,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 133544,
+    "missed_as_bigrock": 0,
+    "img_mean": 48.2376
+   },
+   {
+    "img_path": "NLB_527820910EDR_F0580000NCAM00654M1.JPG",
+    "sol": 1468,
+    "site": "058",
+    "sand_px": 228738,
+    "sand_missed_px": 132422,
+    "sand_recall": 0.4211,
+    "missed_as_soil": 0,
+    "missed_as_bedrock": 132422,
+    "missed_as_bigrock": 0,
+    "img_mean": 45.7472
+   }
+  ]
+ },
+ "legend": {
+  "row_centroid": "0 = top of frame (far), 1 = bottom (near the rover)",
+  "heavy_vs_rest": "[mean over images holding half of the missed sand, mean over other sand images]"
+ }
+}

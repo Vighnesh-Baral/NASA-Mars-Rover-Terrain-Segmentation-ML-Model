@@ -1,0 +1,17 @@
+[2026-12-14 20:38:03] reload: {'epoch': 36, 'val_mIoU_recorded': 0.8275594371334047, 'config_hash': '247db3f3ffb2ffcb', 'strict_load': '<All keys matched successfully>', 'norm': {'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'note': 'encoder default; grey replicated to 3 channels'}, 'arch': {'arch': 'DeepLabV3Plus', 'encoder': 'resnet50', 'encoder_weights': 'imagenet', 'classes': 4, 'source': 'Doc'}}
+[2026-12-14 20:38:23] crosscheck 300/1659
+[2026-12-14 20:38:41] crosscheck 600/1659
+[2026-12-14 20:38:58] crosscheck 900/1659
+[2026-12-14 20:39:16] crosscheck 1200/1659
+[2026-12-14 20:39:34] crosscheck 1500/1659
+[2026-12-14 20:39:44] crosscheck bf16: local mIoU 0.827448 vs Kaggle 0.827559 -> diff -0.000111 (OK); labelled px 969557859
+[2026-12-14 20:41:28] download: {'test_min3': {'file': 'test_min3-00000-of-00001.parquet', 'bytes': 108159213, 'sha256': '696f850c2ffdf2f29ca045ac361a1c19fb010800127c796a469aaa5e0bd6a914', 'rows': 322}, 'test_min1': {'file': 'test_min1-00000-of-00001.parquet', 'bytes': 108664164, 'sha256': 'a1ceb1772a4b6d92f2523a239852589dc6974fc89442b1b7a18fd1ded65a713c', 'rows': 322}}
+[2026-12-14 20:41:40] evaluate (bf16) with {'epoch': 36, 'val_mIoU_recorded': 0.8275594371334047, 'config_hash': '247db3f3ffb2ffcb', 'strict_load': '<All keys matched successfully>', 'norm': {'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'note': 'encoder default; grey replicated to 3 channels'}, 'arch': {'arch': 'DeepLabV3Plus', 'encoder': 'resnet50', 'encoder_weights': 'imagenet', 'classes': 4, 'source': 'Doc'}}
+[2026-12-14 20:41:46] test_min3: 100 images
+[2026-12-14 20:41:51] test_min3: 200 images
+[2026-12-14 20:41:56] test_min3: 300 images
+[2026-12-14 20:42:00] test_min3: model mIoU 0.8251 | all-soil 0.1284 | all-bedrock 0.0560 | px 116979561
+[2026-12-14 20:42:05] test_min1: 100 images
+[2026-12-14 20:42:11] test_min1: 200 images
+[2026-12-14 20:42:16] test_min1: 300 images
+[2026-12-14 20:42:20] test_min1: model mIoU 0.6839 | all-soil 0.1147 | all-bedrock 0.0772 | px 194268687

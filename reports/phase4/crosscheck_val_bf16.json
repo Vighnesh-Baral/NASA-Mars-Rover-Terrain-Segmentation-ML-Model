@@ -1,0 +1,90 @@
+{
+ "prec": "bf16",
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "torch": "2.14.1+cu130",
+ "images": 1659,
+ "reload": {
+  "epoch": 36,
+  "val_mIoU_recorded": 0.8275594371334047,
+  "config_hash": "247db3f3ffb2ffcb",
+  "strict_load": "<All keys matched successfully>",
+  "norm": {
+   "mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "note": "encoder default; grey replicated to 3 channels"
+  },
+  "arch": {
+   "arch": "DeepLabV3Plus",
+   "encoder": "resnet50",
+   "encoder_weights": "imagenet",
+   "classes": 4,
+   "source": "Doc"
+  }
+ },
+ "blank_forward_shape": [
+  1024,
+  1024
+ ],
+ "local": {
+  "mIoU": 0.827448218763134,
+  "pixel_acc": 0.9633728728302743,
+  "iou": {
+   "soil": 0.932232,
+   "bedrock": 0.943274,
+   "sand": 0.907124,
+   "bigrock": 0.527163
+  },
+  "precision": {
+   "soil": 0.955664,
+   "bedrock": 0.977307,
+   "sand": 0.953012,
+   "bigrock": 0.699268
+  },
+  "recall": {
+   "soil": 0.974372,
+   "bedrock": 0.964397,
+   "sand": 0.949595,
+   "bigrock": 0.68172
+  },
+  "confusion_matrix": [
+   [
+    350256253,
+    6402816,
+    2300388,
+    509266
+   ],
+   [
+    12003511,
+    464405637,
+    2868720,
+    2272478
+   ],
+   [
+    3772082,
+    2056258,
+    112573692,
+    147084
+   ],
+   [
+    473657,
+    2324567,
+    381292,
+    6810158
+   ]
+  ],
+  "labelled_pixels": 969557859
+ },
+ "kaggle_fp16_mIoU": 0.8275594371334047,
+ "difference": -0.00011121837027072701,
+ "within_0.002": true,
+ "peak_vram_gb": 0.189,
+ "seconds": 105.8
+}

@@ -1,0 +1,103 @@
+[05:51:11] Phase 3 runner (FULL training) -> /kaggle/working/phase3_run
+[05:51:11] == env
+[05:51:20] {
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "ram_gb": 31.35,
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "cudnn": 92700,
+ "cuda_available": true,
+ "kaggle": true,
+ "colab": true,
+ "data_dir": "/tmp/mars_data",
+ "results_dir": "/kaggle/working/phase3_run",
+ "smp": "0.6.0",
+ "timm": "1.0.32",
+ "gpu": "Tesla T4",
+ "gpu_count": 2,
+ "compute_capability": "7.5",
+ "vram_gb": 14.56,
+ "bf16_native": false,
+ "arch_list": [
+  "sm_75",
+  "sm_80",
+  "sm_86",
+  "sm_90",
+  "sm_100",
+  "sm_120"
+ ],
+ "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 70.00 W, 1590 MHz\nTesla T4, 580.178.04, 15360 MiB, 70.00 W, 1590 MHz",
+ "torch_supports_gpu_arch": true,
+ "scratch_disk_free_gb": 2513.0
+}
+[05:51:20] == integrity
+[05:51:20] bundle integrity ok (21 files)
+[05:51:20] == data
+[05:51:41] downloaded 13 train shards; sizes identical to local copy
+[05:51:41] == cache
+[05:51:41] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[05:55:48]    (rc=0) full output:
+{"images": 15789, "labels_reencoded_due_to_masks": 0, "bytes": 5361127242, "gb": 5.361, "seconds": 229.4, "limit_per_split": null}
+[05:55:48] cache built: {'images': 15789, 'labels_reencoded_due_to_masks': 0, 'bytes': 5361127242, 'gb': 5.361, 'seconds': 229.4, 'limit_per_split': None}
+[05:55:48] == calibrate
+[05:55:48] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 512 --bs 12 --workers 2 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[05:57:22]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 2, "res": 512, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 35.94, "data_wait_frac": 0.001, "ms_per_step": 333.9, "peak_alloc_gb": 4.518, "peak_reserved_gb": 4.607, "final_loss": 0.2751, "est_epoch_min": 6.6, "peak_process_tree_rss_gb": 3.248, "peak_process_tree_private_gb": 2.422, "min_system_available_gb": 27.348, "commit_start_gb": 6.267, "peak_commit_gb": 10.469, "commit_limit_gb": 15.673}
+[05:57:22]    -> ok 35.94 img/s 4.607 GB 
+[05:57:22] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 512 --bs 12 --workers 2 --prec fp16 --channels-last 0 --warmup 10 --steps 150
+[05:58:40]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 2, "res": 512, "bs": 12, "prec": "fp16", "channels_last": false, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 31.22, "data_wait_frac": 0.001, "ms_per_step": 384.3, "peak_alloc_gb": 4.514, "peak_reserved_gb": 4.688, "final_loss": 0.2329, "est_epoch_min": 7.5, "peak_process_tree_rss_gb": 3.23, "peak_process_tree_private_gb": 2.404, "min_system_available_gb": 27.353, "commit_start_gb": 6.268, "peak_commit_gb": 10.295, "commit_limit_gb": 15.673}
+[05:58:40]    -> ok 31.22 img/s 4.688 GB 
+[05:58:40] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 512 --bs 12 --workers 2 --prec fp16 --channels-last 0 --warmup 10 --steps 150
+[05:59:56]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 2, "res": 512, "bs": 12, "prec": "fp16", "channels_last": false, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 31.17, "data_wait_frac": 0.001, "ms_per_step": 385.0, "peak_alloc_gb": 4.514, "peak_reserved_gb": 4.688, "final_loss": 0.2215, "est_epoch_min": 7.6, "peak_process_tree_rss_gb": 3.211, "peak_process_tree_private_gb": 2.399, "min_system_available_gb": 27.365, "commit_start_gb": 6.268, "peak_commit_gb": 10.286, "commit_limit_gb": 15.673}
+[05:59:56]    -> ok 31.17 img/s 4.688 GB 
+[05:59:56] $ /usr/bin/python3 src/bench_gpu.py e2e --source cache --res 512 --bs 12 --workers 2 --prec fp16 --channels-last 1 --warmup 10 --steps 150
+[06:01:19]    (rc=0) full output:
+RESULT {"mode": "e2e", "source": "cache", "workers": 2, "res": 512, "bs": 12, "prec": "fp16", "channels_last": true, "gpu": "Tesla T4", "resize_mode": "downscale", "vram_free_at_start_gb": 14.46, "ok": true, "img_per_s": 33.4, "data_wait_frac": 0.001, "ms_per_step": 359.3, "peak_alloc_gb": 4.518, "peak_reserved_gb": 4.607, "final_loss": 0.2599, "est_epoch_min": 7.1, "peak_process_tree_rss_gb": 3.182, "peak_process_tree_private_gb": 2.372, "min_system_available_gb": 27.401, "commit_start_gb": 6.268, "peak_commit_gb": 10.269, "commit_limit_gb": 15.673}
+[06:01:19]    -> ok 33.4 img/s 4.607 GB 
+[06:01:19] calibration: CL on 35.94/33.4, off 31.22/31.17 img/s -> channels_last=1
+[06:01:19] == train
+[06:01:19] $ /usr/bin/python3 -u src/train.py --config /kaggle/working/phase3_run/config_effective.json --out /kaggle/working/phase3_run --resume auto --deadline-unix 1797180671.4704654 --channels-last 1
+[06:52:26] Phase 3 runner (FULL training) -> /kaggle/working/phase3_run
+[06:52:26] == env: already done, skipping
+[06:52:26] == integrity: already done, skipping
+[06:52:26] == data
+[06:52:45] downloaded 13 train shards; sizes identical to local copy
+[06:52:45] == cache
+[06:52:45] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[06:56:25]    (rc=0) full output:
+{"images": 15789, "labels_reencoded_due_to_masks": 0, "bytes": 5361127242, "gb": 5.361, "seconds": 207.0, "limit_per_split": null}
+[06:56:25] cache built: {'images': 15789, 'labels_reencoded_due_to_masks': 0, 'bytes': 5361127242, 'gb': 5.361, 'seconds': 207.0, 'limit_per_split': None}
+[06:56:25] == calibrate: already done, skipping
+[06:56:25] == train
+[06:56:25] $ /usr/bin/python3 -u src/train.py --config /kaggle/working/phase3_run/config_effective.json --out /kaggle/working/phase3_run --resume auto --deadline-unix 1797270746.2165277 --channels-last 1
+[09:32:31] Phase 3 runner (FULL training) -> /kaggle/working/phase3_run
+[09:32:31] == env: already done, skipping
+[09:32:31] == integrity: already done, skipping
+[09:32:31] == data
+[09:32:52] downloaded 13 train shards; sizes identical to local copy
+[09:32:52] == cache
+[09:32:52] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[09:36:32]    (rc=0) full output:
+{"images": 15789, "labels_reencoded_due_to_masks": 0, "bytes": 5361127242, "gb": 5.361, "seconds": 207.6, "limit_per_split": null}
+[09:36:32] cache built: {'images': 15789, 'labels_reencoded_due_to_masks': 0, 'bytes': 5361127242, 'gb': 5.361, 'seconds': 207.6, 'limit_per_split': None}
+[09:36:32] == calibrate: already done, skipping
+[09:36:32] == train
+[09:36:32] $ /usr/bin/python3 -u src/train.py --config /kaggle/working/phase3_run/config_effective.json --out /kaggle/working/phase3_run --resume auto --deadline-unix 1797280351.332659 --channels-last 1
+[13:37:52] Phase 3 runner (FULL training) -> /kaggle/working/phase3_run
+[13:37:52] == env: already done, skipping
+[13:37:52] == integrity: already done, skipping
+[13:37:52] == data
+[13:38:18] downloaded 13 train shards; sizes identical to local copy
+[13:38:18] == cache
+[13:38:18] $ /usr/bin/python3 src/build_cache.py /tmp/mars_data/cache/files_v1
+[13:42:10]    (rc=0) full output:
+{"images": 15789, "labels_reencoded_due_to_masks": 0, "bytes": 5361127242, "gb": 5.361, "seconds": 226.7, "limit_per_split": null}
+[13:42:10] cache built: {'images': 15789, 'labels_reencoded_due_to_masks': 0, 'bytes': 5361127242, 'gb': 5.361, 'seconds': 226.7, 'limit_per_split': None}
+[13:42:10] == calibrate: already done, skipping
+[13:42:10] == train
+[13:42:10] $ /usr/bin/python3 -u src/train.py --config /kaggle/working/phase3_run/config_effective.json --out /kaggle/working/phase3_run --resume auto --deadline-unix 1797295072.038403 --channels-last 1
+[14:37:52] == package

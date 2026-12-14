@@ -1,0 +1,105 @@
+{
+ "method": "[Rec] image-level bootstrap: 322 images resampled with replacement, 2,000 draws, seed 0; dataset-level confusion matrix per draw; 95% percentile intervals",
+ "test_min3": {
+  "mIoU": {
+   "point": 0.8251,
+   "ci95": [
+    0.7301,
+    0.9446
+   ]
+  },
+  "pixel_acc": {
+   "point": 0.9865,
+   "ci95": [
+    0.9815,
+    0.9908
+   ]
+  },
+  "gain_vs_all_soil": {
+   "point": null,
+   "ci95": [
+    0.5974,
+    0.8161
+   ]
+  },
+  "soil": {
+   "point": 0.9877,
+   "ci95": [
+    0.9801,
+    0.9934
+   ]
+  },
+  "bedrock": {
+   "point": 0.9445,
+   "ci95": [
+    0.9221,
+    0.9616
+   ]
+  },
+  "sand": {
+   "point": 0.9742,
+   "ci95": [
+    0.9604,
+    0.9842
+   ]
+  },
+  "bigrock": {
+   "point": 0.3942,
+   "ci95": [
+    0.0162,
+    0.866
+   ]
+  }
+ },
+ "test_min1": {
+  "mIoU": {
+   "point": 0.6839,
+   "ci95": [
+    0.6547,
+    0.7218
+   ]
+  },
+  "pixel_acc": {
+   "point": 0.93,
+   "ci95": [
+    0.9167,
+    0.9421
+   ]
+  },
+  "gain_vs_all_soil": {
+   "point": null,
+   "ci95": [
+    0.5376,
+    0.6095
+   ]
+  },
+  "soil": {
+   "point": 0.922,
+   "ci95": [
+    0.8975,
+    0.9412
+   ]
+  },
+  "bedrock": {
+   "point": 0.8171,
+   "ci95": [
+    0.7837,
+    0.8472
+   ]
+  },
+  "sand": {
+   "point": 0.8674,
+   "ci95": [
+    0.8267,
+    0.8988
+   ]
+  },
+  "bigrock": {
+   "point": 0.1291,
+   "ci95": [
+    0.0449,
+    0.2613
+   ]
+  }
+ }
+}

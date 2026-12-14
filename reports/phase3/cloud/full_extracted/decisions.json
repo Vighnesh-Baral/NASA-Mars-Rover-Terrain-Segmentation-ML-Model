@@ -1,0 +1,37 @@
+{
+ "stage_seconds_env": 8.6,
+ "stage_seconds_integrity": 0.0,
+ "stage_seconds_data": 26.9,
+ "stage_seconds_cache": 231.3,
+ "channels_last": 1,
+ "calibration": {
+  "img_per_s_on_off_off_on": [
+   35.94,
+   31.22,
+   31.17,
+   33.4
+  ],
+  "data_wait_on_off_off_on": [
+   0.001,
+   0.001,
+   0.001,
+   0.001
+  ],
+  "peak_reserved_gb": [
+   4.607,
+   4.688,
+   4.688,
+   4.607
+  ],
+  "contiguous_over_cl_ratio_pair1": 0.869,
+  "contiguous_over_cl_ratio_pair2": 0.933
+ },
+ "calibration_basis": "switch to contiguous only if >= 1.05x channels-last in both pairs",
+ "stage_seconds_calibrate": 331.3,
+ "train_status": "completed",
+ "train_rc": 0,
+ "epochs_done": 40,
+ "best_epoch": 36,
+ "best_mIoU": 0.8275594371334047,
+ "stage_seconds_train": 3342.7
+}

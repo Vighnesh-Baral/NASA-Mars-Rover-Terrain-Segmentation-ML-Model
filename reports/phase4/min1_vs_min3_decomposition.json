@@ -1,0 +1,51 @@
+{
+ "min1_labelled_px": 194268687,
+ "share_also_labelled_in_min3": 0.6022,
+ "min1_vs_min3_label_conflicts_px": 0,
+ "min1_pixels_also_labelled_in_min3": {
+  "pixels": 116979561,
+  "pixel_acc": 0.9865,
+  "mIoU": 0.8251,
+  "iou": {
+   "soil": 0.9877,
+   "bedrock": 0.9445,
+   "sand": 0.9742,
+   "bigrock": 0.3942
+  },
+  "class_px": {
+   "soil": 60069019,
+   "bedrock": 26192939,
+   "sand": 30639905,
+   "bigrock": 77698
+  },
+  "recall": {
+   "soil": 0.9938,
+   "bedrock": 0.9818,
+   "sand": 0.9761,
+   "bigrock": 0.9857
+  }
+ },
+ "min1_pixels_unlabelled_in_min3": {
+  "pixels": 77289126,
+  "pixel_acc": 0.8445,
+  "mIoU": 0.5674,
+  "iou": {
+   "soil": 0.7934,
+   "bedrock": 0.7346,
+   "sand": 0.6502,
+   "bigrock": 0.0914
+  },
+  "class_px": {
+   "soil": 29027130,
+   "bedrock": 33823014,
+   "sand": 14134447,
+   "bigrock": 304535
+  },
+  "recall": {
+   "soil": 0.8428,
+   "bedrock": 0.9124,
+   "sand": 0.6946,
+   "bigrock": 0.4101
+  }
+ }
+}

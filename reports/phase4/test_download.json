@@ -1,0 +1,23 @@
+{
+ "repo": "hassanjbara/AI4MARS",
+ "revision": "93dbb79de6cd234799750b6129fbfb3b197582fa",
+ "patterns": [
+  "data/test_min3-*",
+  "data/test_min1-*"
+ ],
+ "files": {
+  "test_min3": {
+   "file": "test_min3-00000-of-00001.parquet",
+   "bytes": 108159213,
+   "sha256": "696f850c2ffdf2f29ca045ac361a1c19fb010800127c796a469aaa5e0bd6a914",
+   "rows": 322
+  },
+  "test_min1": {
+   "file": "test_min1-00000-of-00001.parquet",
+   "bytes": 108664164,
+   "sha256": "a1ceb1772a4b6d92f2523a239852589dc6974fc89442b1b7a18fd1ded65a713c",
+   "rows": 322
+  }
+ },
+ "test_min2": "not downloaded ([Doc] evaluates test_min3 and test_min1)"
+}
