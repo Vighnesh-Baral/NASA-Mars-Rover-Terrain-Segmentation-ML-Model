@@ -260,3 +260,9 @@ time guard stops it cleanly and it can be resumed in a second session.
 - This is not a defect, and it does not affect the full run. The full run validates on all 1,659 images every epoch and selects by that.
 
 **Configuration unchanged; nothing started.**
+
+---
+## 12. Full run: completed (2026-12-14)
+- **Result:** 40/40 epochs and 47,080 steps over 4 Kaggle sessions (3 resumes, all correct), under the approved config `247db3f3ffb2ffcb` unchanged.
+- **Best validation mIoU:** 0.8276 at epoch 36 (`best.pt`).
+- **Full audit:** [`reports/PHASE3_REPORT.md`](PHASE3_REPORT.md).

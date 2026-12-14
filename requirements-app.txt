@@ -1,0 +1,33 @@
+# Phase 5 local app: install ON TOP OF requirements-local.txt (same virtual environment).
+# Verified 2026-12-14 on Windows 11, Python 3.12.4, RTX 4050 (CUDA 13.0 wheels). Installing gradio with
+# `-c requirements-local.txt` adds only the packages below and changes none of the training/evaluation pins.
+gradio==6.33.0
+gradio_client==2.7.2
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn==0.57.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+python-multipart==0.0.34
+orjson==3.13.0
+httpx==0.29.0
+httpcore==1.0.9
+safehttpx==0.1.7
+hf-gradio==0.4.1
+groovy==0.1.2
+brotli==1.2.1
+certifi==2026.11.20
+pydub==0.25.1
+pytz==2026.6
+rich==15.0.0
+Pygments==2.21.0
+markdown-it-py==4.3.0
+mdurl==0.1.2
+typer==0.29.3
+shellingham==1.5.4
+semantic-version==2.10.0
+tomlkit==0.14.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+typing-inspection==0.4.5
+opentelemetry-api==1.46.1

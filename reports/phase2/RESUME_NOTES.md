@@ -78,3 +78,24 @@ Always `source scripts/env.sh` first. Keep everything on F:; C: is nearly full.
 5. Claude then verifies the zip, runs the local bf16 cross-check of `best.pt` on the RTX 4050, and reports. It stops before any expert-test evaluation.
 
 **If the run stops early** (time guard or interruption): attach that version's Output as an input and Save & Run All again; it resumes from `last.pt`.
+
+## Update 2026-12-14: Phase 4 complete
+- **Results:** expert-test evaluation run once (local RTX 4050, bf16). test_min3 mIoU 0.8251, test_min1 0.6839; all-soil baseline 0.1284 / 0.1147. Report: `reports/PHASE4_REPORT.md`.
+- **Validation cross-check:** bf16 0.827448 vs Kaggle 0.827559 (OK). `best.pt` reloads strictly.
+- **Do not re-run** `src/evaluate_test.py evaluate`; it refuses if `test_results_bf16.json` exists.
+- **Next, if approved:** [Doc step 9] Gradio demo, masking the sky and rover.
+
+## Update 2026-12-14: Phase 5 complete (local app; awaiting approval for deployment)
+- New: `src/inference.py`, `src/visualize.py`, `app/app.py` (+ `app/examples/`), `requirements-app.txt` (gradio 6.33.0, installed with `-c requirements-local.txt`: 0 existing packages changed, 30 added).
+- Tests: `tests/test_phase5_inference.py` (GPU and `--cpu`), `tests/test_phase5_app.py` (needs the app running): all passed. The module reproduces the Phase 4 validation confusion matrix exactly.
+- Run: `.venv\Scripts\python.exe app\app.py` → http://127.0.0.1:7860. It needs about 2.4 GB of commit; close Brave if the page file fills.
+- Screenshots: `python -I scripts/capture_app_screenshots.py` (headless Edge, profile in data/tmp) with the app running.
+- Report: `reports/PHASE5_REPORT.md`. Nothing deployed, committed or pushed.
+
+## Update 2026-12-14 (later): Phase 5 input guard added (still awaiting approval for deployment)
+- Images that are not Navcam terrain are now detected: a Mahalanobis distance on stage-3 encoder features; cut-offs at the validation 99th percentile (caution) and 99.9th (results hidden, user can override).
+- Files:
+  - `src/ood_features.py`, `src/ood_guard_fit.py` → `reports/phase5/guard/input_guard_v1.npz` (3.7 MB) + `.json`
+  - features under `data/ood/` (gitignored), including the Imagenette download (SHA-256 `569b4497…158c`)
+- Results: held-out everyday photos 99.9 % flagged / 98.7 % hidden; genuine validation 1.0 % / 0.12 %.
+- Also fixed: Gradio clipped 16-bit uploads to white (`image_mode=None`). Report: PHASE5_REPORT §3a and §6.
